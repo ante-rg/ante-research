@@ -3,6 +3,7 @@
 #################################################################################
 
 MODULE_NAME = ante
+LINTED_DIRS = $(MODULE_NAME) notebooks scripts tests
 VENV_DIR = .venv
 
 # Interpreter used only to create the virtual environment. Override if needed,
@@ -43,14 +44,14 @@ clean:
 ## Lint using ruff
 .PHONY: lint
 lint:
-	$(PYTHON) -m ruff format --check $(MODULE_NAME)
-	$(PYTHON) -m ruff check $(MODULE_NAME)
+	$(PYTHON) -m ruff format --check $(LINTED_DIRS)
+	$(PYTHON) -m ruff check $(LINTED_DIRS)
 
 ## Format source code with ruff
 .PHONY: format
 format:
-	$(PYTHON) -m ruff check --fix $(MODULE_NAME)
-	$(PYTHON) -m ruff format $(MODULE_NAME)
+	$(PYTHON) -m ruff check --fix $(LINTED_DIRS)
+	$(PYTHON) -m ruff format $(LINTED_DIRS)
 
 ## Run tests
 .PHONY: test
