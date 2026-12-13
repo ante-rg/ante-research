@@ -8,7 +8,7 @@ version = "0.0.1"
 description = "Notebooks, experiments, and model training for early prediction of addictive player behavior in responsible gambling."
 readme = "README.md"
 license = "MIT"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = [
     "ipython",
     "jupyterlab",
@@ -24,7 +24,7 @@ dependencies = [
     "typer",
 ]
 
-[project.optional-dependencies]
+[dependency-groups]
 dev = [
     "pytest",
     "ruff",

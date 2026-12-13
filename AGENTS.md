@@ -4,8 +4,8 @@ Research code for early prediction of addictive player behavior in responsible g
 
 ## Environment
 
-- Use the project's virtual environment. Run commands through `make` (run `make` alone to list targets) or call `.venv/bin/python` directly. Never use the system Python or install packages globally.
-- Add dependencies to `pyproject.toml` (`dependencies` for runtime, `dev` extra for tooling), then run `make requirements`. Don't `pip install` packages ad hoc.
+- The project is managed with uv. Run commands through `make` (run `make` alone to list targets) or `uv run` (e.g., `uv run python ...`). Never use the system Python or install packages globally.
+- Add dependencies with `uv add <package>` (runtime) or `uv add --dev <package>` (tooling). Don't `pip install` or `uv pip install` packages ad hoc, and never edit `uv.lock` by hand.
 
 ## Code
 
