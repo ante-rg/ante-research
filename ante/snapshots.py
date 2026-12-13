@@ -96,6 +96,9 @@ DEPOSIT_CENTS_COLUMN = "deposit_cents"
 # Cutoff cadences: pandas frequency of the cutoff instants (all at 00:00 UTC).
 CADENCES = {"weekly": "W-MON", "daily": "D"}
 
+# The weekly Training snapshot table that we lock against.
+LOCKED_TRAIN_SHA256 = "ab086f69df8d5cb57dade1e69a61c3fdd38c03c3077f5bc1edf7cf68a636e220"
+
 NS_PER_DAY = 86_400 * 10**9
 NS_PER_HOUR = 3_600 * 10**9
 # Sentinel first-activation time for players without a recorded activation.

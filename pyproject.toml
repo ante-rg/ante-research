@@ -20,6 +20,7 @@ dependencies = [
     "pyarrow",
     "python-dotenv",
     "scikit-learn",
+    "scipy",
     "tqdm",
     "typer",
 ]
