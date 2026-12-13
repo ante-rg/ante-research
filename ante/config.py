@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -20,6 +21,13 @@ MODELS_DIR = PROJ_ROOT / "models"
 
 REPORTS_DIR = PROJ_ROOT / "reports"
 FIGURES_DIR = REPORTS_DIR / "figures"
+
+# Sibling checkout of ante-rg/data-preparation that holds the verified release (read-only).
+DATA_PREPARATION_DIR = Path(
+    os.environ.get("ANTE_DATA_PREPARATION_DIR", PROJ_ROOT.parent / "data-preparation")
+)
+ML_COMMON_DIR = DATA_PREPARATION_DIR / "data" / "ml-common"
+POPULATION_DIR = DATA_PREPARATION_DIR / "data" / "processed" / "population"
 
 # If tqdm is installed, configure loguru with tqdm.write
 # https://github.com/Delgan/loguru/issues/135
