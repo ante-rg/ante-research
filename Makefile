@@ -65,6 +65,16 @@ train:
 predict:
 	uv run python -m $(MODULE_NAME).modeling.predict
 
+## Build weekly snapshot tables for all partitions
+.PHONY: snapshots
+snapshots:
+	uv run python -m $(MODULE_NAME).snapshots build
+
+## Training cohort flow (counts only)
+.PHONY: cohort_flow
+cohort_flow:
+	uv run python -m $(MODULE_NAME).snapshots flow --partition train
+
 #################################################################################
 # Self Documenting Commands                                                     #
 #################################################################################

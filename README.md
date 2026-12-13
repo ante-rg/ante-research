@@ -44,6 +44,8 @@ Every `make` command runs through `uv run`. To run `python`, `jupyter`, etc. you
 | `make features`           | Run `ante/features.py`                               |
 | `make train`              | Run `ante/modeling/train.py`                         |
 | `make predict`            | Run `ante/modeling/predict.py`                       |
+| `make snapshots`          | Build the weekly snapshot tables                     |
+| `make cohort_flow`        | Write the Training cohort flow counts                |
 
 ## Working on the Project
 
@@ -95,6 +97,23 @@ uv remove <package>
 ```
 
 If you edit `pyproject.toml` by hand, run `make lock` and then `make requirements`. Commit `uv.lock` together with `pyproject.toml`, so everyone installs the same versions. `make requirements` fails if the two are out of sync.
+
+### Weekly snapshot table
+
+`ante/snapshots.py` builds the model tables from the `data-preparation` release (set `ANTE_DATA_PREPARATION_DIR` if it is not checked out next to this repository). Each row is one account at one weekly cutoff. All outputs are written under `data/processed`:
+
+```sh
+make snapshots      # builds snapshots (.parquet with a .json sidecar)
+make cohort_flow    # writes Training cohort flow counts
+```
+
+If you need to build different snapshot variants, run the module via `uv` directly:
+
+```sh
+uv run python -m ante.snapshots build --help    # e.g., --recency-days 30 or --cadence daily
+```
+
+Note that only the `feat__` columns are intended to be used as model inputs.
 
 ### Before committing
 
