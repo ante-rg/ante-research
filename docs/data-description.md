@@ -221,6 +221,6 @@ The issue-linked paper comparison is recorded in the [Literature-to-Data Compari
 
 - Source repository: [ante-research](https://github.com/ante-rg/ante-research)
 - Source release: [TSI-100-v1](https://github.com/ante-rg/ante-research/releases/tag/tsi-100-v1)
-- The original README, data dictionary, manifest, and quality report are included in the [TSI-100-v1 release archive](https://github.com/ante-rg/ante-research/releases/tag/tsi-100-v1). The archive is kept locally under `data/raw/TSI-100-v1/`, which is ignored by Git.
+- The original README, data dictionary, manifest, and quality report are included in the [TSI-100-v1 release archive](https://github.com/ante-rg/ante-research/releases/tag/tsi-100-v1).
 - Profiling was performed locally from the released Parquet files. The script, aggregate profile JSON, and exploratory figures remain local to the workspace and are not included here.
 - This document contains aggregate descriptions only. Do not stage the raw archive, player-level records, or derived player-level tables.

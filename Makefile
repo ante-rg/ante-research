@@ -3,7 +3,7 @@
 #################################################################################
 
 MODULE_NAME = ante
-LINTED_DIRS = $(MODULE_NAME) notebooks scripts tests
+LINTED_DIRS = $(MODULE_NAME) notebooks tests
 
 #################################################################################
 # COMMANDS                                                                      #
@@ -45,25 +45,10 @@ test:
 # PROJECT RULES                                                                 #
 #################################################################################
 
-## Make dataset
-.PHONY: data
-data:
-	uv run python -m $(MODULE_NAME).dataset
-
-## Generate features
-.PHONY: features
-features:
-	uv run python -m $(MODULE_NAME).features
-
 ## Train models
 .PHONY: train
 train:
 	uv run python -m $(MODULE_NAME).modeling.train
-
-## Run model inference
-.PHONY: predict
-predict:
-	uv run python -m $(MODULE_NAME).modeling.predict
 
 ## Build weekly snapshot tables for all partitions
 .PHONY: snapshots
