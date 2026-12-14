@@ -2,21 +2,19 @@
 
 from __future__ import annotations
 
-from hashlib import sha256
 from importlib import metadata
 import json
-import math
 import os
 from pathlib import Path
 import platform
 import sys
 
-import numpy as np
 import pandas as pd
 
 from ante.config import PROJ_ROOT
 from ante.ml_release import git_state
 from ante.snapshots import write_private_text
+from ante.utils import jsonable, sha256_file
 
 __all__ = [
     "Markdown",
@@ -28,6 +26,7 @@ __all__ = [
     "provenance",
     "relative_link",
     "sha256_file",
+    "short_digest",
     "write_private_json",
     "write_private_text",
     "write_public_text",
@@ -68,6 +67,11 @@ def md_table(frame: pd.DataFrame, align: str | None = None) -> str:
     return "\n".join(lines)
 
 
+def short_digest(digest: str | None) -> str:
+    """A SHA-256 shortened for prose, e.g., `ab086f69...e220`."""
+    return "n/a" if not digest else f"`{digest[:8]}...{digest[-4:]}`"
+
+
 def relative_link(target: Path, report: Path) -> str:
     """`target` as a link relative to the folder of the report that links to it."""
     return Path(os.path.relpath(Path(target).resolve(), Path(report).resolve().parent)).as_posix()
@@ -105,34 +109,6 @@ class Markdown:
 # --------------------------------------------------------------------------------------------
 # Output and provenance
 # --------------------------------------------------------------------------------------------
-
-
-def jsonable(obj):
-    """`obj` with NumPy and pandas scalars made JSON-safe; non-finite floats become null."""
-    if isinstance(obj, dict):
-        return {str(k): jsonable(v) for k, v in obj.items()}
-    if isinstance(obj, list | tuple):
-        return [jsonable(v) for v in obj]
-    if isinstance(obj, np.ndarray):
-        return [jsonable(v) for v in obj.tolist()]
-    if isinstance(obj, np.bool_):
-        return bool(obj)
-    if isinstance(obj, np.integer):
-        return int(obj)
-    if isinstance(obj, float | np.floating):
-        return float(obj) if math.isfinite(obj) else None
-    if isinstance(obj, pd.Timestamp):
-        return obj.isoformat()
-    return obj
-
-
-def sha256_file(path: Path, block: int = 1 << 24) -> str:
-    """SHA-256 of a file, read in blocks (safe for large Parquet files)."""
-    digest = sha256()
-    with Path(path).open("rb") as handle:
-        while chunk := handle.read(block):
-            digest.update(chunk)
-    return digest.hexdigest()
 
 
 def private_dir(path: Path) -> Path:

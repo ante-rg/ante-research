@@ -26,6 +26,9 @@ DATA_PREPARATION_DIR = (PROJ_ROOT / _data_preparation_dir).resolve()
 ML_COMMON_DIR = DATA_PREPARATION_DIR / "data" / "ml-common"
 POPULATION_DIR = DATA_PREPARATION_DIR / "data" / "processed" / "population"
 
+# Account-level project mapping (`player_id`, `net_id`).
+PROJECT_MAP_FILE = EXTERNAL_DATA_DIR / "player_project_map.csv"
+
 # Route loguru through tqdm.write so log lines don't break progress bars.
 # https://github.com/Delgan/loguru/issues/135
 logger.remove(0)
