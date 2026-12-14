@@ -1,0 +1,1678 @@
+{
+  "provenance": {
+    "run_started_utc": "2026-12-14T16:55:02.971536+00:00",
+    "run_finished_utc": "2026-12-14T16:55:47.888621+00:00",
+    "snapshot_file": "snapshots_train_r7d.parquet",
+    "snapshot_sha256": "ab086f69df8d5cb57dade1e69a61c3fdd38c03c3077f5bc1edf7cf68a636e220",
+    "follow_up_doc": "docs/exploratory-hypothesis-follow-up.md",
+    "follow_up_doc_sha256": "c465d45d5528f5bc4cad33a7647dc0028f306690f2a2ffe1a48a73033dd402b7",
+    "design_doc_sha256": "63d2f125f09da17213027467d575836b5370effce6659ae653786aa39d7c1763",
+    "code": {
+      "git": {
+        "commit": "5b27198037ce7d6ebca764d376c29b096cc51fe7",
+        "dirty": false
+      },
+      "sha256": {
+        "ante/hypotheses.py": "3603688385ae5b6125047c1bb5c723bbc6fe49f5a4ed7ebf44ce05d0649b7934",
+        "ante/reports/hypotheses.py": "4cf97b9e42f4baf29c507a90d6f4152f47860cc4da9ffe4910cc143a05b2d54b",
+        "ante/reports/hypotheses_follow_up.py": "1f272312e2e7ab321f0c28e40fa5fa35a7c8409e0f761e2fca91288ff45b3788"
+      }
+    },
+    "packages": {
+      "python": "3.12.3",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2",
+      "pyarrow": "26.0.1"
+    }
+  },
+  "config": {
+    "n_boot": 2000,
+    "seed": 2026,
+    "min_accounts": 30
+  },
+  "population": {
+    "case": {
+      "rows": 439,
+      "accounts": 257
+    },
+    "control": {
+      "rows": 31574,
+      "accounts": 6209
+    },
+    "cohort": {
+      "rows": 786,
+      "accounts": 167
+    },
+    "excluded": {
+      "rows": 2477,
+      "accounts": 1858
+    },
+    "case_accounts_with_cohort_rows": 80,
+    "se_accounts": 360,
+    "never_se_accounts": 6276,
+    "all_accounts": 6636,
+    "all_rows": 35276,
+    "weeks": 249,
+    "case_weeks": 114
+  },
+  "tenure_by_group": {
+    "case": {
+      "quantiles": {
+        "10": 2.2024837962962964,
+        "25": 5.35380787037037,
+        "50": 22.012233796296297,
+        "75": 166.30231481481482,
+        "90": 424.5678796296296
+      },
+      "band_rows": {
+        "under 30": 241,
+        "30 to 179": 94,
+        "180 or more": 104
+      },
+      "band_shares": {
+        "under 30": 0.5489749430523918,
+        "30 to 179": 0.214123006833713,
+        "180 or more": 0.23690205011389523
+      }
+    },
+    "control": {
+      "quantiles": {
+        "10": 3.833790509259261,
+        "25": 12.888313078703703,
+        "50": 80.29398726851852,
+        "75": 301.4030613425926,
+        "90": 622.1419178240741
+      },
+      "band_rows": {
+        "under 30": 11636,
+        "30 to 179": 8546,
+        "180 or more": 11392
+      },
+      "band_shares": {
+        "under 30": 0.3685310698676126,
+        "30 to 179": 0.27066573763222906,
+        "180 or more": 0.36080319250015835
+      }
+    },
+    "cohort": {
+      "quantiles": {
+        "10": 3.023888888888889,
+        "25": 10.260234375,
+        "50": 62.11403356481482,
+        "75": 201.09824074074075,
+        "90": 490.97582175925925
+      },
+      "band_rows": {
+        "under 30": 302,
+        "30 to 179": 271,
+        "180 or more": 213
+      },
+      "band_shares": {
+        "under 30": 0.3842239185750636,
+        "30 to 179": 0.34478371501272265,
+        "180 or more": 0.27099236641221375
+      }
+    }
+  },
+  "tenure": {
+    "H1": {
+      "week": {
+        "comparison": {
+          "weeks": 108,
+          "pairs": 48361.0,
+          "positive_accounts": 232,
+          "control_accounts": 4185
+        },
+        "evaluable": true,
+        "auc": {
+          "estimate": 0.6825437852815285,
+          "lo": 0.6496206989704099,
+          "hi": 0.7149755742174618,
+          "lower_one_sided": 0.6552074714209214,
+          "z0": -0.012533469508069276,
+          "a": 0.0026971425621920434,
+          "percentile_fallback": false,
+          "n_boot": 2000,
+          "n_boot_dropped": 0
+        },
+        "cohort_comparison": {
+          "weeks": 173,
+          "pairs": 51764.0,
+          "positive_accounts": 151,
+          "control_accounts": 3769
+        },
+        "cohort_evaluable": true,
+        "auc_coh": {
+          "estimate": 0.6131384746155629,
+          "lo": 0.5620720113455014,
+          "hi": 0.6663532528650575,
+          "lower_one_sided": 0.5702524654963472,
+          "z0": -0.006266611701750474,
+          "a": -0.012989642044275522,
+          "percentile_fallback": false,
+          "n_boot": 2000,
+          "n_boot_dropped": 0
+        },
+        "d": {
+          "estimate": 0.06940531066596556,
+          "lo": 0.018576092008656918,
+          "hi": 0.125380280135703,
+          "lower_one_sided": 0.025633900341177327,
+          "z0": 0.02757640573939172,
+          "a": 0.015228924318682072,
+          "percentile_fallback": false,
+          "n_boot": 2000,
+          "n_boot_dropped": 0
+        }
+      },
+      "banded": {
+        "comparison": {
+          "weeks": 191,
+          "pairs": 17362.0,
+          "positive_accounts": 232,
+          "control_accounts": 3759
+        },
+        "evaluable": true,
+        "auc": {
+          "estimate": 0.6818626886303422,
+          "lo": 0.6495584948956552,
+          "hi": 0.7144477558405079,
+          "lower_one_sided": 0.6542159266552919,
+          "z0": 0.006266611701750335,
+          "a": 0.006166330385016839,
+          "percentile_fallback": false,
+          "n_boot": 2000,
+          "n_boot_dropped": 0
+        },
+        "cohort_comparison": {
+          "weeks": 313,
+          "pairs": 17945.0,
+          "positive_accounts": 151,
+          "control_accounts": 3217
+        },
+        "cohort_evaluable": true,
+        "auc_coh": {
+          "estimate": 0.617776539426024,
+          "lo": 0.5740625048631958,
+          "hi": 0.6698156334970337,
+          "lower_one_sided": 0.5800959600763583,
+          "z0": 0.007519955698540524,
+          "a": 0.00796528396202066,
+          "percentile_fallback": false,
+          "n_boot": 2000,
+          "n_boot_dropped": 0
+        },
+        "d": {
+          "estimate": 0.06408614920431821,
+          "lo": 0.01210804125560264,
+          "hi": 0.11525719336128133,
+          "lower_one_sided": 0.02198210033651984,
+          "z0": 0.033845942621651186,
+          "a": 0.0017292133055892638,
+          "percentile_fallback": false,
+          "n_boot": 2000,
+          "n_boot_dropped": 0
+        }
+      },
+      "within_band": {
+        "under 30": {
+          "comparison": {
+            "weeks": 97,
+            "pairs": 10978.0,
+            "positive_accounts": 149,
+            "control_accounts": 2909
+          },
+          "evaluable": true,
+          "auc": {
+            "estimate": 0.6779468026963017,
+            "lo": 0.6389563259236389,
+            "hi": 0.7170333152803298,
+            "lower_one_sided": 0.6446623562699821,
+            "z0": 0.020054370352950636,
+            "a": 0.0015846031431963436,
+            "percentile_fallback": false,
+            "n_boot": 2000,
+            "n_boot_dropped": 0
+          }
+        },
+        "30 to 179": {
+          "comparison": {
+            "weeks": 49,
+            "pairs": 2677.0,
+            "positive_accounts": 50,
+            "control_accounts": 947
+          },
+          "evaluable": true,
+          "auc": {
+            "estimate": 0.7043332088158386,
+            "lo": 0.6327154050646342,
+            "hi": 0.7810599418409765,
+            "lower_one_sided": 0.6435611328134107,
+            "z0": 0.03008407662018911,
+            "a": 0.019540896667907145,
+            "percentile_fallback": false,
+            "n_boot": 2000,
+            "n_boot_dropped": 0
+          }
+        },
+        "180 or more": {
+          "comparison": {
+            "weeks": 45,
+            "pairs": 3707.0,
+            "positive_accounts": 46,
+            "control_accounts": 1084
+          },
+          "evaluable": true,
+          "auc": {
+            "estimate": 0.6772322632856758,
+            "lo": 0.6084805881339554,
+            "hi": 0.7596692726801814,
+            "lower_one_sided": 0.6198353167529256,
+            "z0": 0.015040336678635672,
+            "a": 0.030893642129328887,
+            "percentile_fallback": false,
+            "n_boot": 2000,
+            "n_boot_dropped": 0
+          }
+        }
+      }
+    },
+    "H2": {
+      "week": {
+        "comparison": {
+          "weeks": 114,
+          "pairs": 151637.0,
+          "positive_accounts": 257,
+          "control_accounts": 6182
+        },
+        "evaluable": true,
+        "auc": {
+          "estimate": 0.7908129282431069,
+          "lo": 0.7583203943829713,
+          "hi": 0.8200793486106848,
+          "lower_one_sided": 0.7638212297193565,
+          "z0": 0.0,
+          "a": -0.00685487020710794,
+          "percentile_fallback": false,
+          "n_boot": 2000,
+          "n_boot_dropped": 0
+        },
+        "cohort_comparison": {
+          "weeks": 178,
+          "pairs": 178869.0,
+          "positive_accounts": 167,
+          "control_accounts": 4975
+        },
+        "cohort_evaluable": true,
+        "auc_coh": {
+          "estimate": 0.6619900597644086,
+          "lo": 0.6088071181700168,
+          "hi": 0.7091785001098905,
+          "lower_one_sided": 0.6173442649014296,
+          "z0": -0.018800819591187675,
+          "a": -0.009025237902619733,
+          "percentile_fallback": false,
+          "n_boot": 2000,
+          "n_boot_dropped": 0
+        },
+        "d": {
+          "estimate": 0.12882286847869828,
+          "lo": 0.07858951552130584,
+          "hi": 0.1898432337438241,
+          "lower_one_sided": 0.0872343696028906,
+          "z0": 0.0551738021383168,
+          "a": 0.007509344167942717,
+          "percentile_fallback": false,
+          "n_boot": 2000,
+          "n_boot_dropped": 0
+        }
+      },
+      "banded": {
+        "comparison": {
+          "weeks": 208,
+          "pairs": 54137.0,
+          "positive_accounts": 257,
+          "control_accounts": 6071
+        },
+        "evaluable": true,
+        "auc": {
+          "estimate": 0.7853963093632821,
+          "lo": 0.7509353704283418,
+          "hi": 0.8184987382672715,
+          "lower_one_sided": 0.756063095549759,
+          "z0": 0.016293804724859116,
+          "a": -0.005702301364621916,
+          "percentile_fallback": false,
+          "n_boot": 2000,
+          "n_boot_dropped": 0
+        },
+        "cohort_comparison": {
+          "weeks": 367,
+          "pairs": 65169.0,
+          "positive_accounts": 167,
+          "control_accounts": 4707
+        },
+        "cohort_evaluable": true,
+        "auc_coh": {
+          "estimate": 0.6455369884454265,
+          "lo": 0.5946287648973918,
+          "hi": 0.6981162565058153,
+          "lower_one_sided": 0.601658383154866,
+          "z0": 0.0,
+          "a": 0.004634858109778695,
+          "percentile_fallback": false,
+          "n_boot": 2000,
+          "n_boot_dropped": 0
+        },
+        "d": {
+          "estimate": 0.13985932091785558,
+          "lo": 0.08315671849154548,
+          "hi": 0.19942881474541718,
+          "lower_one_sided": 0.09081528199844147,
+          "z0": 0.012533469508069276,
+          "a": 0.00043972812320717684,
+          "percentile_fallback": false,
+          "n_boot": 2000,
+          "n_boot_dropped": 0
+        }
+      },
+      "within_band": {
+        "under 30": {
+          "comparison": {
+            "weeks": 103,
+            "pairs": 30427.0,
+            "positive_accounts": 158,
+            "control_accounts": 5233
+          },
+          "evaluable": true,
+          "auc": {
+            "estimate": 0.8011798731389884,
+            "lo": 0.7617047666019595,
+            "hi": 0.8396677079420634,
+            "lower_one_sided": 0.7675396629294169,
+            "z0": 0.020054370352950636,
+            "a": -0.0041439705486909515,
+            "percentile_fallback": false,
+            "n_boot": 2000,
+            "n_boot_dropped": 0
+          }
+        },
+        "30 to 179": {
+          "comparison": {
+            "weeks": 54,
+            "pairs": 8534.0,
+            "positive_accounts": 57,
+            "control_accounts": 2134
+          },
+          "evaluable": true,
+          "auc": {
+            "estimate": 0.7655261307710335,
+            "lo": 0.7013520873683083,
+            "hi": 0.8262809972116273,
+            "lower_one_sided": 0.7112708412081573,
+            "z0": 0.013786892263084142,
+            "a": 0.008744622670601245,
+            "percentile_fallback": false,
+            "n_boot": 2000,
+            "n_boot_dropped": 0
+          }
+        },
+        "180 or more": {
+          "comparison": {
+            "weeks": 51,
+            "pairs": 15176.0,
+            "positive_accounts": 58,
+            "control_accounts": 2406
+          },
+          "evaluable": true,
+          "auc": {
+            "estimate": 0.764924881391671,
+            "lo": 0.6876450722711137,
+            "hi": 0.8442710738590169,
+            "lower_one_sided": 0.6993818901332127,
+            "z0": 0.010026681100274765,
+            "a": -0.0053303334106497855,
+            "percentile_fallback": false,
+            "n_boot": 2000,
+            "n_boot_dropped": 0
+          }
+        }
+      }
+    },
+    "H3": {
+      "week": {
+        "comparison": {
+          "weeks": 108,
+          "pairs": 43576.0,
+          "positive_accounts": "suppressed",
+          "control_accounts": 3990
+        },
+        "evaluable": true,
+        "auc": {
+          "estimate": 0.5941229116945107,
+          "lo": 0.5519666425011559,
+          "hi": 0.6343108830727164,
+          "lower_one_sided": 0.5586703382482238,
+          "z0": -0.02883021851774051,
+          "a": -0.004852737748022015,
+          "percentile_fallback": false,
+          "n_boot": 2000,
+          "n_boot_dropped": 0
+        },
+        "cohort_comparison": {
+          "weeks": 173,
+          "pairs": 46012.0,
+          "positive_accounts": 151,
+          "control_accounts": 3668
+        },
+        "cohort_evaluable": true,
+        "auc_coh": {
+          "estimate": 0.5133008780318178,
+          "lo": 0.4698738536355303,
+          "hi": 0.5546153795300712,
+          "lower_one_sided": 0.47532494066353526,
+          "z0": -0.02757640573939172,
+          "a": -0.023960753648574477,
+          "percentile_fallback": false,
+          "n_boot": 2000,
+          "n_boot_dropped": 0
+        },
+        "d": {
+          "estimate": 0.08082203366269292,
+          "lo": 0.03751846410759484,
+          "hi": 0.12489720951686319,
+          "lower_one_sided": 0.04531916854838869,
+          "z0": 0.018800819591187533,
+          "a": 0.002737864253098355,
+          "percentile_fallback": false,
+          "n_boot": 2000,
+          "n_boot_dropped": 0
+        }
+      },
+      "banded": {
+        "comparison": {
+          "weeks": 189,
+          "pairs": 15848.0,
+          "positive_accounts": "suppressed",
+          "control_accounts": 3576
+        },
+        "evaluable": true,
+        "auc": {
+          "estimate": 0.6038932357395255,
+          "lo": 0.5642018850942871,
+          "hi": 0.6430354058030596,
+          "lower_one_sided": 0.5707553346563103,
+          "z0": -0.0025066308995717666,
+          "a": 0.006120982344011373,
+          "percentile_fallback": false,
+          "n_boot": 2000,
+          "n_boot_dropped": 0
+        },
+        "cohort_comparison": {
+          "weeks": 306,
+          "pairs": 16120.0,
+          "positive_accounts": 151,
+          "control_accounts": 3096
+        },
+        "cohort_evaluable": true,
+        "auc_coh": {
+          "estimate": 0.5200062034739454,
+          "lo": 0.4819184455232101,
+          "hi": 0.5593268124744579,
+          "lower_one_sided": 0.4878917248952655,
+          "z0": -0.01378689226308428,
+          "a": -0.009643067445222192,
+          "percentile_fallback": false,
+          "n_boot": 2000,
+          "n_boot_dropped": 0
+        },
+        "d": {
+          "estimate": 0.08388703226558003,
+          "lo": 0.035826850527176386,
+          "hi": 0.13508459263455075,
+          "lower_one_sided": 0.043492257702998804,
+          "z0": 0.0401168101849681,
+          "a": 0.004485186696302259,
+          "percentile_fallback": false,
+          "n_boot": 2000,
+          "n_boot_dropped": 0
+        }
+      },
+      "within_band": {
+        "under 30": {
+          "comparison": {
+            "weeks": 97,
+            "pairs": 10367.0,
+            "positive_accounts": "suppressed",
+            "control_accounts": 2829
+          },
+          "evaluable": true,
+          "auc": {
+            "estimate": 0.6217806501398668,
+            "lo": 0.5704507778299394,
+            "hi": 0.6709817487257681,
+            "lower_one_sided": 0.5783588321832615,
+            "z0": -0.0012533144654325557,
+            "a": 0.006428747746538004,
+            "percentile_fallback": false,
+            "n_boot": 2000,
+            "n_boot_dropped": 0
+          }
+        },
+        "30 to 179": {
+          "comparison": {
+            "weeks": 47,
+            "pairs": 2292.0,
+            "positive_accounts": "suppressed",
+            "control_accounts": 817
+          },
+          "evaluable": true,
+          "auc": {
+            "estimate": 0.5608638743455497,
+            "lo": 0.48433916997588455,
+            "hi": 0.6408166565385343,
+            "lower_one_sided": 0.4969084012839296,
+            "z0": -0.006266611701750474,
+            "a": -0.009446586214689759,
+            "percentile_fallback": false,
+            "n_boot": 2000,
+            "n_boot_dropped": 0
+          }
+        },
+        "180 or more": {
+          "comparison": {
+            "weeks": 45,
+            "pairs": 3189.0,
+            "positive_accounts": 46,
+            "control_accounts": 951
+          },
+          "evaluable": true,
+          "auc": {
+            "estimate": 0.5766698024459078,
+            "lo": 0.4882541989139258,
+            "hi": 0.6724746752766269,
+            "lower_one_sided": 0.5018431216862238,
+            "z0": 0.0012533144654324165,
+            "a": 0.01620700048850934,
+            "percentile_fallback": false,
+            "n_boot": 2000,
+            "n_boot_dropped": 0
+          }
+        }
+      }
+    },
+    "H5": {
+      "week": {
+        "comparison": {
+          "weeks": 114,
+          "pairs": 151637.0,
+          "positive_accounts": 257,
+          "control_accounts": 6182
+        },
+        "evaluable": true,
+        "auc": {
+          "estimate": 0.6542004919643623,
+          "lo": 0.6075567884422978,
+          "hi": 0.6921100617246837,
+          "lower_one_sided": 0.6170809748882575,
+          "z0": -0.02506890825871106,
+          "a": -0.0156667109172097,
+          "percentile_fallback": false,
+          "n_boot": 2000,
+          "n_boot_dropped": 0
+        },
+        "cohort_comparison": {
+          "weeks": 178,
+          "pairs": 178869.0,
+          "positive_accounts": 167,
+          "control_accounts": 4975
+        },
+        "cohort_evaluable": true,
+        "auc_coh": {
+          "estimate": 0.5381144860204955,
+          "lo": 0.49229964925178166,
+          "hi": 0.579746737806096,
+          "lower_one_sided": 0.49915990372560326,
+          "z0": -0.02381521960940948,
+          "a": -0.016715050265403326,
+          "percentile_fallback": false,
+          "n_boot": 2000,
+          "n_boot_dropped": 0
+        },
+        "d": {
+          "estimate": 0.11608600594386675,
+          "lo": 0.06139211941077527,
+          "hi": 0.17338070773600514,
+          "lower_one_sided": 0.06990535128599444,
+          "z0": 0.018800819591187533,
+          "a": 0.002238614325813961,
+          "percentile_fallback": false,
+          "n_boot": 2000,
+          "n_boot_dropped": 0
+        }
+      },
+      "banded": {
+        "comparison": {
+          "weeks": 208,
+          "pairs": 54137.0,
+          "positive_accounts": 257,
+          "control_accounts": 6071
+        },
+        "evaluable": true,
+        "auc": {
+          "estimate": 0.6450856161220607,
+          "lo": 0.5872500967839636,
+          "hi": 0.6946881116407868,
+          "lower_one_sided": 0.5965361715971188,
+          "z0": -0.006266611701750474,
+          "a": -0.020627952975630415,
+          "percentile_fallback": false,
+          "n_boot": 2000,
+          "n_boot_dropped": 0
+        },
+        "cohort_comparison": {
+          "weeks": 367,
+          "pairs": 65169.0,
+          "positive_accounts": 167,
+          "control_accounts": 4707
+        },
+        "cohort_evaluable": true,
+        "auc_coh": {
+          "estimate": 0.5113627645045957,
+          "lo": 0.46116931766170033,
+          "hi": 0.5651924624908747,
+          "lower_one_sided": 0.469387657150848,
+          "z0": 0.0025066308995717666,
+          "a": 0.006434373887661592,
+          "percentile_fallback": false,
+          "n_boot": 2000,
+          "n_boot_dropped": 0
+        },
+        "d": {
+          "estimate": 0.133722851617465,
+          "lo": 0.06322905413338671,
+          "hi": 0.20351113674571533,
+          "lower_one_sided": 0.07361772608123042,
+          "z0": 0.015040336678635672,
+          "a": -0.005558587437922321,
+          "percentile_fallback": false,
+          "n_boot": 2000,
+          "n_boot_dropped": 0
+        }
+      },
+      "within_band": {
+        "under 30": {
+          "comparison": {
+            "weeks": 103,
+            "pairs": 30427.0,
+            "positive_accounts": 158,
+            "control_accounts": 5233
+          },
+          "evaluable": true,
+          "auc": {
+            "estimate": 0.6849344332336412,
+            "lo": 0.6302655113196377,
+            "hi": 0.7391263765350303,
+            "lower_one_sided": 0.6389961449089734,
+            "z0": 0.021307952628745325,
+            "a": -0.020091481445567813,
+            "percentile_fallback": false,
+            "n_boot": 2000,
+            "n_boot_dropped": 0
+          }
+        },
+        "30 to 179": {
+          "comparison": {
+            "weeks": 54,
+            "pairs": 8534.0,
+            "positive_accounts": 57,
+            "control_accounts": 2134
+          },
+          "evaluable": true,
+          "auc": {
+            "estimate": 0.5588235294117647,
+            "lo": 0.45672524012007576,
+            "hi": 0.6547034163789764,
+            "lower_one_sided": 0.4745531304364671,
+            "z0": 0.005013277548926657,
+            "a": -0.0009348197978881164,
+            "percentile_fallback": false,
+            "n_boot": 2000,
+            "n_boot_dropped": 0
+          }
+        },
+        "180 or more": {
+          "comparison": {
+            "weeks": 51,
+            "pairs": 15176.0,
+            "positive_accounts": 58,
+            "control_accounts": 2406
+          },
+          "evaluable": true,
+          "auc": {
+            "estimate": 0.6136992619926199,
+            "lo": 0.470115200396187,
+            "hi": 0.7244323571568793,
+            "lower_one_sided": 0.4905888808680833,
+            "z0": -0.045134628481421316,
+            "a": -0.03126354643785498,
+            "percentile_fallback": false,
+            "n_boot": 2000,
+            "n_boot_dropped": 0
+          }
+        }
+      }
+    }
+  },
+  "within": {
+    "H1": {
+      "se": {
+        "comparison": {
+          "pairs": 785.0,
+          "positive_accounts": 58,
+          "control_accounts": 58
+        },
+        "evaluable": true,
+        "auc": {
+          "estimate": 0.46878980891719746,
+          "lo": 0.37934309141498757,
+          "hi": 0.5665682589378814,
+          "lower_one_sided": 0.3946311154027688,
+          "z0": 0.008773311508328052,
+          "a": 0.013990313902856927,
+          "percentile_fallback": false,
+          "n_boot": 2000,
+          "n_boot_dropped": 0
+        }
+      },
+      "reference": {
+        "comparison": {
+          "pairs": 3333.0,
+          "positive_accounts": 686,
+          "control_accounts": 686
+        },
+        "evaluable": true,
+        "auc": {
+          "estimate": 0.4654965496549655,
+          "lo": 0.4301304427664302,
+          "hi": 0.5005652228174585,
+          "lower_one_sided": 0.4363129783897702,
+          "z0": 0.0025066308995717666,
+          "a": -2.389573268445241e-05,
+          "percentile_fallback": false,
+          "n_boot": 2000,
+          "n_boot_dropped": 0
+        }
+      },
+      "d_within": {
+        "estimate": 0.003293259262231951,
+        "lo": -0.08861443227377834,
+        "hi": 0.10766044042107467,
+        "lower_one_sided": -0.07468349702467936,
+        "z0": 0.020054370352950636,
+        "a": 0.011641994465245161,
+        "percentile_fallback": false,
+        "n_boot": 2000,
+        "n_boot_dropped": 0
+      }
+    },
+    "H2": {
+      "se": {
+        "comparison": {
+          "pairs": 1047.0,
+          "positive_accounts": 80,
+          "control_accounts": 80
+        },
+        "evaluable": true,
+        "auc": {
+          "estimate": 0.49522445081184335,
+          "lo": 0.41637925607128456,
+          "hi": 0.5876361510717538,
+          "lower_one_sided": 0.42720941382351574,
+          "z0": 0.010026681100274765,
+          "a": 0.000782202960908497,
+          "percentile_fallback": false,
+          "n_boot": 2000,
+          "n_boot_dropped": 0
+        }
+      },
+      "reference": {
+        "comparison": {
+          "pairs": 15377.0,
+          "positive_accounts": 2353,
+          "control_accounts": 2353
+        },
+        "evaluable": true,
+        "auc": {
+          "estimate": 0.4057033231449568,
+          "lo": 0.38801217937443594,
+          "hi": 0.43164520718489435,
+          "lower_one_sided": 0.39094159417833535,
+          "z0": 0.057684425107984175,
+          "a": 0.022633364842779027,
+          "percentile_fallback": false,
+          "n_boot": 2000,
+          "n_boot_dropped": 0
+        }
+      },
+      "d_within": {
+        "estimate": 0.08952112766688658,
+        "lo": 0.00674292960820444,
+        "hi": 0.18156822115399954,
+        "lower_one_sided": 0.016720350283766425,
+        "z0": -0.006266611701750474,
+        "a": 0.0005417860848884562,
+        "percentile_fallback": false,
+        "n_boot": 2000,
+        "n_boot_dropped": 0
+      }
+    },
+    "H3": {
+      "se": {
+        "comparison": {
+          "pairs": 762.0,
+          "positive_accounts": 58,
+          "control_accounts": 58
+        },
+        "evaluable": true,
+        "auc": {
+          "estimate": 0.3700787401574803,
+          "lo": 0.22810344061280843,
+          "hi": 0.4849091954026622,
+          "lower_one_sided": 0.24972476753227535,
+          "z0": -0.0551738021383168,
+          "a": -0.026974902295868193,
+          "percentile_fallback": false,
+          "n_boot": 2000,
+          "n_boot_dropped": 0
+        }
+      },
+      "reference": {
+        "comparison": {
+          "pairs": 2892.0,
+          "positive_accounts": 593,
+          "control_accounts": 593
+        },
+        "evaluable": true,
+        "auc": {
+          "estimate": 0.4132088520055325,
+          "lo": 0.3531551659747126,
+          "hi": 0.467337758702041,
+          "lower_one_sided": 0.36194430476775047,
+          "z0": -0.02381521960940948,
+          "a": -0.035217288702788,
+          "percentile_fallback": false,
+          "n_boot": 2000,
+          "n_boot_dropped": 0
+        }
+      },
+      "d_within": {
+        "estimate": -0.043130111848052155,
+        "lo": -0.1888019412815655,
+        "hi": 0.09141743875867586,
+        "lower_one_sided": -0.16680270375670897,
+        "z0": -0.03133798202142662,
+        "a": -0.019060222593690307,
+        "percentile_fallback": false,
+        "n_boot": 2000,
+        "n_boot_dropped": 0
+      }
+    },
+    "H5": {
+      "se": {
+        "comparison": {
+          "pairs": 1047.0,
+          "positive_accounts": 80,
+          "control_accounts": 80
+        },
+        "evaluable": true,
+        "auc": {
+          "estimate": 0.49808978032473733,
+          "lo": 0.3920444797735745,
+          "hi": 0.5873359951689664,
+          "lower_one_sided": 0.41266737930419195,
+          "z0": -0.051408514696362095,
+          "a": -0.012669947326857249,
+          "percentile_fallback": false,
+          "n_boot": 2000,
+          "n_boot_dropped": 0
+        }
+      },
+      "reference": {
+        "comparison": {
+          "pairs": 15377.0,
+          "positive_accounts": 2353,
+          "control_accounts": 2353
+        },
+        "evaluable": true,
+        "auc": {
+          "estimate": 0.41419002406191063,
+          "lo": 0.38238700778546936,
+          "hi": 0.442520229140135,
+          "lower_one_sided": 0.38901513736141763,
+          "z0": 0.0,
+          "a": -0.012621314051599665,
+          "percentile_fallback": false,
+          "n_boot": 2000,
+          "n_boot_dropped": 0
+        }
+      },
+      "d_within": {
+        "estimate": 0.0838997562628267,
+        "lo": -0.0250014388664663,
+        "hi": 0.17819141611741454,
+        "lower_one_sided": -0.003242931698563836,
+        "z0": -0.02506890825871106,
+        "a": -0.010933020230721633,
+        "percentile_fallback": false,
+        "n_boot": 2000,
+        "n_boot_dropped": 0
+      }
+    }
+  },
+  "correlations": [
+    {
+      "group": "control",
+      "a": "H1",
+      "b": "H2",
+      "rows": 14027,
+      "rho": 0.6456782050730226
+    },
+    {
+      "group": "control",
+      "a": "H1",
+      "b": "H3",
+      "rows": 12945,
+      "rho": 0.2864309158949588
+    },
+    {
+      "group": "control",
+      "a": "H1",
+      "b": "H5",
+      "rows": 14027,
+      "rho": 0.37180507593910517
+    },
+    {
+      "group": "control",
+      "a": "H2",
+      "b": "H3",
+      "rows": 12951,
+      "rho": 0.34524255767573586
+    },
+    {
+      "group": "control",
+      "a": "H2",
+      "b": "H5",
+      "rows": 31574,
+      "rho": 0.4206638527181227
+    },
+    {
+      "group": "control",
+      "a": "H3",
+      "b": "H5",
+      "rows": 12951,
+      "rho": 0.3409159591046737
+    },
+    {
+      "group": "case",
+      "a": "H1",
+      "b": "H2",
+      "rows": 378,
+      "rho": 0.8878967927126582
+    },
+    {
+      "group": "case",
+      "a": "H1",
+      "b": "H3",
+      "rows": 373,
+      "rho": 0.262688528797222
+    },
+    {
+      "group": "case",
+      "a": "H1",
+      "b": "H5",
+      "rows": 378,
+      "rho": 0.39567571482373826
+    },
+    {
+      "group": "case",
+      "a": "H2",
+      "b": "H3",
+      "rows": "suppressed",
+      "rho": null
+    },
+    {
+      "group": "case",
+      "a": "H2",
+      "b": "H5",
+      "rows": 439,
+      "rho": 0.44992915840725245
+    },
+    {
+      "group": "case",
+      "a": "H3",
+      "b": "H5",
+      "rows": "suppressed",
+      "rho": null
+    }
+  ],
+  "participation": {
+    "deposit": {
+      "coverage": {
+        "case": {
+          "rows": 439,
+          "rows_defined": 341,
+          "share_rows_defined": 0.7767653758542141,
+          "accounts": 257,
+          "accounts_defined": 215,
+          "share_accounts_defined": 0.8365758754863813
+        },
+        "control": {
+          "rows": 31574,
+          "rows_defined": 9065,
+          "share_rows_defined": 0.28710331285234686,
+          "accounts": 6209,
+          "accounts_defined": 3511,
+          "share_accounts_defined": 0.5654694797874054
+        },
+        "cohort": {
+          "rows": 786,
+          "rows_defined": 476,
+          "share_rows_defined": 0.6055979643765903,
+          "accounts": 167,
+          "accounts_defined": "suppressed",
+          "share_accounts_defined": null
+        }
+      },
+      "comparison": {
+        "weeks": 114,
+        "pairs": 151637.0,
+        "positive_accounts": 257,
+        "control_accounts": 6182
+      },
+      "evaluable": true,
+      "auc": {
+        "estimate": 0.7636032102982782,
+        "lo": 0.7342657817789465,
+        "hi": 0.7911500308830037,
+        "lower_one_sided": 0.7388258569831796,
+        "z0": -0.0012533144654325557,
+        "a": -0.007410207410318045,
+        "percentile_fallback": false,
+        "n_boot": 2000,
+        "n_boot_dropped": 0
+      },
+      "cohort_comparison": {
+        "weeks": 178,
+        "pairs": 178869.0,
+        "positive_accounts": 167,
+        "control_accounts": 4975
+      },
+      "cohort_evaluable": true,
+      "auc_coh": {
+        "estimate": 0.6412094885083497,
+        "lo": 0.5912650861238354,
+        "hi": 0.6854285427058254,
+        "lower_one_sided": 0.5997734812205183,
+        "z0": -0.011280066443693096,
+        "a": -0.007634654999112788,
+        "percentile_fallback": false,
+        "n_boot": 2000,
+        "n_boot_dropped": 0
+      }
+    },
+    "real_loss_run": {
+      "coverage": {
+        "case": {
+          "rows": 439,
+          "rows_defined": 378,
+          "share_rows_defined": 0.8610478359908884,
+          "accounts": 257,
+          "accounts_defined": 232,
+          "share_accounts_defined": 0.9027237354085603
+        },
+        "control": {
+          "rows": 31574,
+          "rows_defined": 14027,
+          "share_rows_defined": 0.4442579337429531,
+          "accounts": 6209,
+          "accounts_defined": 4493,
+          "share_accounts_defined": 0.7236269930745691
+        },
+        "cohort": {
+          "rows": 786,
+          "rows_defined": 570,
+          "share_rows_defined": 0.7251908396946565,
+          "accounts": 167,
+          "accounts_defined": 151,
+          "share_accounts_defined": 0.9041916167664671
+        }
+      },
+      "comparison": {
+        "weeks": 114,
+        "pairs": 151637.0,
+        "positive_accounts": 257,
+        "control_accounts": 6182
+      },
+      "evaluable": true,
+      "auc": {
+        "estimate": 0.7339006970594248,
+        "lo": 0.7063001755557836,
+        "hi": 0.7552675646031728,
+        "lower_one_sided": 0.7110210973365118,
+        "z0": -0.045134628481421316,
+        "a": -0.014773418321871934,
+        "percentile_fallback": false,
+        "n_boot": 2000,
+        "n_boot_dropped": 0
+      },
+      "cohort_comparison": {
+        "weeks": 178,
+        "pairs": 178869.0,
+        "positive_accounts": 167,
+        "control_accounts": 4975
+      },
+      "cohort_evaluable": true,
+      "auc_coh": {
+        "estimate": 0.6265702832799424,
+        "lo": 0.5869972912181575,
+        "hi": 0.6658463601819435,
+        "lower_one_sided": 0.5941938310038167,
+        "z0": 0.02256156839022472,
+        "a": 0.009207519404986252,
+        "percentile_fallback": false,
+        "n_boot": 2000,
+        "n_boot_dropped": 0
+      }
+    },
+    "both": {
+      "coverage": {
+        "case": {
+          "rows": 439,
+          "rows_defined": "suppressed",
+          "share_rows_defined": null,
+          "accounts": 257,
+          "accounts_defined": 215,
+          "share_accounts_defined": 0.8365758754863813
+        },
+        "control": {
+          "rows": 31574,
+          "rows_defined": 9030,
+          "share_rows_defined": 0.285994805852917,
+          "accounts": 6209,
+          "accounts_defined": 3501,
+          "share_accounts_defined": 0.5638589144789822
+        },
+        "cohort": {
+          "rows": 786,
+          "rows_defined": 476,
+          "share_rows_defined": 0.6055979643765903,
+          "accounts": 167,
+          "accounts_defined": "suppressed",
+          "share_accounts_defined": null
+        }
+      },
+      "comparison": {
+        "weeks": 114,
+        "pairs": 151637.0,
+        "positive_accounts": 257,
+        "control_accounts": 6182
+      },
+      "evaluable": true,
+      "auc": {
+        "estimate": 0.7637186174878163,
+        "lo": 0.7339957347793116,
+        "hi": 0.7909502155610189,
+        "lower_one_sided": 0.738820633754275,
+        "z0": -0.016293804724859254,
+        "a": -0.007268594147007118,
+        "percentile_fallback": false,
+        "n_boot": 2000,
+        "n_boot_dropped": 0
+      },
+      "cohort_comparison": {
+        "weeks": 178,
+        "pairs": 178869.0,
+        "positive_accounts": 167,
+        "control_accounts": 4975
+      },
+      "cohort_evaluable": true,
+      "auc_coh": {
+        "estimate": 0.6418076916626134,
+        "lo": 0.5917519599565202,
+        "hi": 0.6855577709659278,
+        "lower_one_sided": 0.6002107063817651,
+        "z0": -0.015040336678635672,
+        "a": -0.007667028719756019,
+        "percentile_fallback": false,
+        "n_boot": 2000,
+        "n_boot_dropped": 0
+      }
+    }
+  },
+  "restricted": [
+    {
+      "check": "4.4.1",
+      "h": "H1",
+      "label": "deposit and real-money losing run",
+      "comparison": {
+        "weeks": 108,
+        "pairs": 26275.0,
+        "positive_accounts": 215,
+        "control_accounts": 2974
+      },
+      "evaluable": true,
+      "auc": {
+        "estimate": 0.6511893434823978,
+        "lo": 0.6163495697900604,
+        "hi": 0.6846495431697711,
+        "lower_one_sided": 0.6216058153434467,
+        "z0": -0.018800819591187675,
+        "a": 0.00014711714304927137,
+        "percentile_fallback": false,
+        "n_boot": 2000,
+        "n_boot_dropped": 0
+      },
+      "cohort_comparison": {
+        "weeks": 158,
+        "pairs": 27500.0,
+        "positive_accounts": "suppressed",
+        "control_accounts": 2763
+      },
+      "cohort_evaluable": true,
+      "auc_coh": {
+        "estimate": 0.6003272727272727,
+        "lo": 0.5444465514383064,
+        "hi": 0.6537364335368743,
+        "lower_one_sided": 0.5535372022677748,
+        "z0": -0.008773311508328191,
+        "a": -0.018101155213253242,
+        "percentile_fallback": false,
+        "n_boot": 2000,
+        "n_boot_dropped": 0
+      },
+      "d": {
+        "estimate": 0.050862070755125055,
+        "lo": -0.001268332299795113,
+        "hi": 0.1085489204979957,
+        "lower_one_sided": 0.006241600272795366,
+        "z0": 0.028830218517740373,
+        "a": 0.013981464114292779,
+        "percentile_fallback": false,
+        "n_boot": 2000,
+        "n_boot_dropped": 0
+      }
+    },
+    {
+      "check": "4.4.1",
+      "h": "H2",
+      "label": "deposit and real-money losing run",
+      "comparison": {
+        "weeks": 108,
+        "pairs": 26275.0,
+        "positive_accounts": 215,
+        "control_accounts": 2974
+      },
+      "evaluable": true,
+      "auc": {
+        "estimate": 0.6560608943862988,
+        "lo": 0.618849488760837,
+        "hi": 0.6903185946555768,
+        "lower_one_sided": 0.6249651155487991,
+        "z0": -0.017547298372150792,
+        "a": -0.009355194164036575,
+        "percentile_fallback": false,
+        "n_boot": 2000,
+        "n_boot_dropped": 0
+      },
+      "cohort_comparison": {
+        "weeks": 158,
+        "pairs": 27500.0,
+        "positive_accounts": "suppressed",
+        "control_accounts": 2763
+      },
+      "cohort_evaluable": true,
+      "auc_coh": {
+        "estimate": 0.6345818181818181,
+        "lo": 0.5918588810551519,
+        "hi": 0.6791097923605108,
+        "lower_one_sided": 0.5990284177534304,
+        "z0": -0.0037599512711459344,
+        "a": 0.003503901267136053,
+        "percentile_fallback": false,
+        "n_boot": 2000,
+        "n_boot_dropped": 0
+      },
+      "d": {
+        "estimate": 0.02147907620448064,
+        "lo": -0.028864489699065285,
+        "hi": 0.07000453641900513,
+        "lower_one_sided": -0.021176300163702408,
+        "z0": 0.02381521960940934,
+        "a": -0.005161732855257454,
+        "percentile_fallback": false,
+        "n_boot": 2000,
+        "n_boot_dropped": 0
+      }
+    },
+    {
+      "check": "4.4.1",
+      "h": "H3",
+      "label": "deposit and real-money losing run",
+      "comparison": {
+        "weeks": 108,
+        "pairs": 26175.0,
+        "positive_accounts": 215,
+        "control_accounts": "suppressed"
+      },
+      "evaluable": true,
+      "auc": {
+        "estimate": 0.5575740210124164,
+        "lo": 0.5111049796536389,
+        "hi": 0.6063364928448822,
+        "lower_one_sided": 0.5171768960972073,
+        "z0": -0.0012533144654325557,
+        "a": -0.005428187254360278,
+        "percentile_fallback": false,
+        "n_boot": 2000,
+        "n_boot_dropped": 0
+      },
+      "cohort_comparison": {
+        "weeks": 158,
+        "pairs": 27306.0,
+        "positive_accounts": "suppressed",
+        "control_accounts": 2763
+      },
+      "cohort_evaluable": true,
+      "auc_coh": {
+        "estimate": 0.45709734124368273,
+        "lo": 0.4012652445412931,
+        "hi": 0.5130509840182546,
+        "lower_one_sided": 0.4084219320880937,
+        "z0": -0.020054370352950636,
+        "a": -0.028228994765398873,
+        "percentile_fallback": false,
+        "n_boot": 2000,
+        "n_boot_dropped": 0
+      },
+      "d": {
+        "estimate": 0.10047667976873365,
+        "lo": 0.04259793178428621,
+        "hi": 0.15764854809619452,
+        "lower_one_sided": 0.0522500449468818,
+        "z0": 0.015040336678635672,
+        "a": 0.005218676180799661,
+        "percentile_fallback": false,
+        "n_boot": 2000,
+        "n_boot_dropped": 0
+      }
+    },
+    {
+      "check": "4.4.1",
+      "h": "H5",
+      "label": "deposit and real-money losing run",
+      "comparison": {
+        "weeks": 108,
+        "pairs": 26275.0,
+        "positive_accounts": 215,
+        "control_accounts": 2974
+      },
+      "evaluable": true,
+      "auc": {
+        "estimate": 0.5783634633682208,
+        "lo": 0.5245381122554333,
+        "hi": 0.6246280208281967,
+        "lower_one_sided": 0.5344580847487386,
+        "z0": -0.011280066443693096,
+        "a": -0.013670700158910722,
+        "percentile_fallback": false,
+        "n_boot": 2000,
+        "n_boot_dropped": 0
+      },
+      "cohort_comparison": {
+        "weeks": 158,
+        "pairs": 27500.0,
+        "positive_accounts": "suppressed",
+        "control_accounts": 2763
+      },
+      "cohort_evaluable": true,
+      "auc_coh": {
+        "estimate": 0.46436363636363637,
+        "lo": 0.406209980838939,
+        "hi": 0.5129769062658198,
+        "lower_one_sided": 0.41545894181211485,
+        "z0": -0.04262558517694437,
+        "a": -0.026908787179748848,
+        "percentile_fallback": false,
+        "n_boot": 2000,
+        "n_boot_dropped": 0
+      },
+      "d": {
+        "estimate": 0.11399982700458439,
+        "lo": 0.047953205763850766,
+        "hi": 0.17397639518150557,
+        "lower_one_sided": 0.058271053921565015,
+        "z0": -0.011280066443693096,
+        "a": -0.0043212485626405485,
+        "percentile_fallback": false,
+        "n_boot": 2000,
+        "n_boot_dropped": 0
+      }
+    },
+    {
+      "check": "4.4.2",
+      "h": "H2",
+      "label": "deposit",
+      "comparison": {
+        "weeks": 108,
+        "pairs": 26454.0,
+        "positive_accounts": 215,
+        "control_accounts": 2981
+      },
+      "evaluable": true,
+      "auc": {
+        "estimate": 0.6559688515914417,
+        "lo": 0.6188763183798043,
+        "hi": 0.6897668129215063,
+        "lower_one_sided": 0.624759876790904,
+        "z0": -0.01378689226308428,
+        "a": -0.009162822019624333,
+        "percentile_fallback": false,
+        "n_boot": 2000,
+        "n_boot_dropped": 0
+      },
+      "cohort_comparison": {
+        "weeks": 158,
+        "pairs": 27612.0,
+        "positive_accounts": "suppressed",
+        "control_accounts": 2772
+      },
+      "cohort_evaluable": true,
+      "auc_coh": {
+        "estimate": 0.6346153846153846,
+        "lo": 0.5917301106967474,
+        "hi": 0.6788499067030113,
+        "lower_one_sided": 0.5988590502517954,
+        "z0": -0.010026681100274765,
+        "a": 0.003633954859988031,
+        "percentile_fallback": false,
+        "n_boot": 2000,
+        "n_boot_dropped": 0
+      },
+      "d": {
+        "estimate": 0.02135346697605711,
+        "lo": -0.028980025660480756,
+        "hi": 0.06994116576643773,
+        "lower_one_sided": -0.020673275030451212,
+        "z0": 0.02757640573939172,
+        "a": -0.0051107222939145444,
+        "percentile_fallback": false,
+        "n_boot": 2000,
+        "n_boot_dropped": 0
+      }
+    },
+    {
+      "check": "4.4.3",
+      "h": "H1",
+      "label": "links per deposit; deposit and real-money losing run",
+      "comparison": {
+        "weeks": 108,
+        "pairs": 26275.0,
+        "positive_accounts": 215,
+        "control_accounts": 2974
+      },
+      "evaluable": true,
+      "auc": {
+        "estimate": 0.6435775451950523,
+        "lo": 0.6091159945540093,
+        "hi": 0.677253873486154,
+        "lower_one_sided": 0.6137165994793998,
+        "z0": -0.018800819591187675,
+        "a": 0.0008091953838645031,
+        "percentile_fallback": false,
+        "n_boot": 2000,
+        "n_boot_dropped": 0
+      },
+      "cohort_comparison": {
+        "weeks": 158,
+        "pairs": 27500.0,
+        "positive_accounts": "suppressed",
+        "control_accounts": 2763
+      },
+      "cohort_evaluable": true,
+      "auc_coh": {
+        "estimate": 0.5927636363636364,
+        "lo": 0.5385437263186428,
+        "hi": 0.6444470278585944,
+        "lower_one_sided": 0.5469711596272258,
+        "z0": -0.015040336678635672,
+        "a": -0.016427904483692506,
+        "percentile_fallback": false,
+        "n_boot": 2000,
+        "n_boot_dropped": 0
+      },
+      "d": {
+        "estimate": 0.0508139088314159,
+        "lo": 0.0007412046981512269,
+        "hi": 0.10591440720512656,
+        "lower_one_sided": 0.007893025989992527,
+        "z0": 0.026322636310952642,
+        "a": 0.013146477783147897,
+        "percentile_fallback": false,
+        "n_boot": 2000,
+        "n_boot_dropped": 0
+      }
+    },
+    {
+      "check": "4.4.4",
+      "h": "H3",
+      "label": "week x real-money rounds quintile",
+      "comparison": {
+        "weeks": 234,
+        "pairs": 8624.0,
+        "positive_accounts": "suppressed",
+        "control_accounts": 2800
+      },
+      "evaluable": true,
+      "auc": {
+        "estimate": 0.561456400742115,
+        "lo": 0.5104270675216477,
+        "hi": 0.6075387087408122,
+        "lower_one_sided": 0.5182435595132849,
+        "z0": -0.04137116513242771,
+        "a": -0.005583544639769444,
+        "percentile_fallback": false,
+        "n_boot": 2000,
+        "n_boot_dropped": 0
+      },
+      "cohort_comparison": {
+        "weeks": 381,
+        "pairs": 9084.0,
+        "positive_accounts": 151,
+        "control_accounts": 2704
+      },
+      "cohort_evaluable": true,
+      "auc_coh": {
+        "estimate": 0.4993945398502862,
+        "lo": 0.43708868565645076,
+        "hi": 0.5597697041707589,
+        "lower_one_sided": 0.4475776044042323,
+        "z0": 0.0025066308995717666,
+        "a": -0.013118967140580952,
+        "percentile_fallback": false,
+        "n_boot": 2000,
+        "n_boot_dropped": 0
+      },
+      "d": {
+        "estimate": 0.0620618608918288,
+        "lo": 0.0032163587046640358,
+        "hi": 0.12031089577522361,
+        "lower_one_sided": 0.01214168748414126,
+        "z0": -0.011280066443693096,
+        "a": -0.0027416799534080325,
+        "percentile_fallback": false,
+        "n_boot": 2000,
+        "n_boot_dropped": 0
+      }
+    },
+    {
+      "check": "4.4.5",
+      "h": "H5",
+      "label": "week x sessions",
+      "comparison": {
+        "weeks": 258,
+        "pairs": 53391.0,
+        "positive_accounts": "suppressed",
+        "control_accounts": 5964
+      },
+      "evaluable": true,
+      "auc": {
+        "estimate": 0.5252757955460658,
+        "lo": 0.46266831894866495,
+        "hi": 0.5809268262262106,
+        "lower_one_sided": 0.47236356798450724,
+        "z0": -0.04889873121265653,
+        "a": -0.008490044094402967,
+        "percentile_fallback": false,
+        "n_boot": 2000,
+        "n_boot_dropped": 0
+      },
+      "cohort_comparison": {
+        "weeks": 358,
+        "pairs": 89882.0,
+        "positive_accounts": "suppressed",
+        "control_accounts": 4695
+      },
+      "cohort_evaluable": true,
+      "auc_coh": {
+        "estimate": 0.5063416479384082,
+        "lo": 0.44905536220896025,
+        "hi": 0.5608397127529243,
+        "lower_one_sided": 0.45867298049436794,
+        "z0": -0.021307952628745463,
+        "a": -0.019029570157007347,
+        "percentile_fallback": false,
+        "n_boot": 2000,
+        "n_boot_dropped": 0
+      },
+      "d": {
+        "estimate": 0.01893414760765766,
+        "lo": -0.05543738389886453,
+        "hi": 0.09784099789509142,
+        "lower_one_sided": -0.04661499631614282,
+        "z0": 0.010026681100274765,
+        "a": 0.005943775942257602,
+        "percentile_fallback": false,
+        "n_boot": 2000,
+        "n_boot_dropped": 0
+      }
+    }
+  ],
+  "real_rounds_quintile_edges": [
+    26.0,
+    99.0,
+    216.4,
+    469.0
+  ]
+}
