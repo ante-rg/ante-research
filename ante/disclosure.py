@@ -190,6 +190,26 @@ def grid_mask(
     return pd.DataFrame(hidden, index=accounts.index, columns=accounts.columns)
 
 
+def linked_mask(accounts: pd.Series, groups: Sequence[Sequence[str]], k: int = K_MIN) -> pd.Series:
+    """Which cells to hide when several overlapping additive relations among them are published.
+
+    Each group lists the labels of the cells in one relation whose value is known (a sum equal
+    to a published total, or a difference equal to another published cell). Starting from the
+    small cells, every group is revisited until none needs another hidden cell.
+    """
+    hidden = suppression_mask(accounts, k=k).to_numpy().copy()  # also validates the counts
+    acc = accounts.to_numpy(dtype=np.int64)
+    position = {label: i for i, label in enumerate(accounts.index)}
+    changed = True
+    while changed:
+        before = hidden.copy()
+        for group in groups:
+            idx = [position[label] for label in group]
+            hidden[idx] = grow_hidden(hidden[idx], acc[idx], k)
+        changed = not np.array_equal(before, hidden)
+    return pd.Series(hidden, index=accounts.index)
+
+
 def suppress(
     counts: pd.Series,
     accounts: pd.Series | None = None,

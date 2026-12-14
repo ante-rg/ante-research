@@ -10,6 +10,8 @@ import platform
 import sys
 
 import pandas as pd
+import pyarrow as pa
+import pyarrow.parquet as pq
 
 from ante.config import PROJ_ROOT
 from ante.ml_release import git_state
@@ -28,6 +30,7 @@ __all__ = [
     "sha256_file",
     "short_digest",
     "write_private_json",
+    "write_private_parquet",
     "write_private_text",
     "write_public_text",
 ]
@@ -121,6 +124,20 @@ def private_dir(path: Path) -> Path:
 def write_private_json(path: Path, payload) -> None:
     """Write `payload` as JSON with mode 600 (non-finite floats become null)."""
     write_private_text(path, json.dumps(jsonable(payload), indent=2, allow_nan=False) + "\n")
+
+
+def write_private_parquet(frame: pd.DataFrame, path: Path) -> str:
+    """Write a Parquet file atomically with mode 600 from creation on; return its SHA-256."""
+    tmp = path.with_name(path.name + ".tmp")
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    try:
+        with os.fdopen(fd, "wb") as handle:
+            pq.write_table(pa.Table.from_pandas(frame, preserve_index=False), handle)
+        os.replace(tmp, path)
+    except BaseException:
+        tmp.unlink(missing_ok=True)
+        raise
+    return sha256_file(path)
 
 
 def write_public_text(path: Path, text: str) -> None:
