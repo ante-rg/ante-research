@@ -1,6 +1,6 @@
 # Follow-Up Checks of the Exploratory Hypothesis Tests (Registration)
 
-- **Status:** Draft
+- **Status:** Approved
 - **Last Updated:** 2026-12-14
 - **Follows:** [exploratory-hypothesis-tests.md](exploratory-hypothesis-tests.md) (the design) and `reports/exploratory-tests.md` (its report)
 - **Kind:** Descriptive, on Training only
