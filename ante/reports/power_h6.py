@@ -1,4 +1,7 @@
-"""Pre-registration power analysis (minimum detectable difference) for the H6 comparison.
+"""Power analysis (minimum detectable difference) for a comparison on Internal Test.
+
+It was made for the first registration of H6. H6 is now tested on Training, and the power limits
+in the prediction protocol (section 11) come from here.
 
 Uses only the number and structure of positive cases on Training (ids, cutoffs, labels, and
 follow-up flags) and per-cutoff row counts on Internal Test (no labels). No model is fitted and
