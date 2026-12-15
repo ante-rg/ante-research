@@ -64,9 +64,9 @@ An account-week is eligible if:
 
 The label of an eligible account-week at horizon `h` is:
 
-- **Positive** if the account's first activation `a` falls in `(c, c + h days]`;
-- **Negative** if no activation falls in `(c, c + h days]` and follow-up is complete (`c + h days <= DATA_END`), including when the account has no activity after `c`;
-- **Unknown** (null) if follow-up is incomplete. Such rows are scored and queued, and left out of metrics that need the label.
+- **Positive** if the account's first activation `a` falls in `(c, c + h days]` and follow-up is complete (`c + h days <= DATA_END`);
+- **Negative** if no activation falls in `(c, c + h days]` and follow-up is complete, including when the account has no activity after `c`;
+- **Unknown** (null) if follow-up is incomplete, even if an activation is already recorded in the window. Such rows are scored and queued, and left out of metrics that need the label.
 
 The primary horizon is 30 days. The target is the first activation only; later activations are not targets.
 
@@ -173,7 +173,7 @@ Its statistic is the within-week AUC, with pairs formed only inside the same pro
 Every method, and every confirmatory comparison between methods, is defined in its own document before it is scored against the label. That document cites this protocol by section.
 
 - **Method documents** state the method's role (part of a confirmatory comparison, context, or descriptive), whether it is registered for the Internal Test evaluation, its inputs (section 4), how its score is computed, what it fits on Training, and its Validation selection criterion and tie-break, if any.
-- **Comparison documents** state the methods compared, the endpoint and capacity, and the decision rule. A confirmatory comparison, and every method in it, are registered before any of those methods is scored.
+- **Comparison documents** state the methods compared, the endpoint and capacity, and the decision rule. A confirmatory comparison is registered before its challenger method is scored against the label, and before any Internal Test outcome is read. Its reference method may already have been scored under its own document, so that one baseline can serve several comparisons.
 - **Descriptive analyses** make no claims and have no formal tests. Each is reported with intervals and labeled descriptive. An analysis that changes the cadence, the recency window, or the availability delay of the task is descriptive only.
 - **Exploratory hypothesis tests** run on Training only and are reported as exploratory. Their results may select features for descriptive methods only, and select nothing in a method registered for the Internal Test evaluation.
 
@@ -185,9 +185,9 @@ The evaluation runs in this order. Internal Test outcomes are read only from ste
 2. **Registration.** Each method's document is fixed before the method is scored (section 9.1).
 3. **Fitting.** Models and learned preprocessing are fit on Training only.
 4. **Selection.** Each method with settings to choose is tuned and selected on Validation by the criterion and tie-break declared in its document.
-5. **Freeze.** Every method registered for the Internal Test evaluation is frozen. A hash of the models, rule definitions, and configuration is published before any Internal Test outcome is read.
-6. **Internal Test evaluation.** Once every method registered for the Internal Test evaluation is frozen, the Internal Test labels become available (section 2). Post-activation rows are removed (section 3.3), and everything in sections 6 to 8 is computed in a single run. The run happens once. Every pre-registered result is reported, whatever it shows.
-7. **Descriptive analyses.** Registered descriptive analyses follow the Internal Test evaluation.
+5. **Freeze.** Every method registered for the Internal Test evaluation is frozen. A hash of the models, rule definitions, and configuration is published before any Internal Test outcome is read. Descriptive methods to be evaluated on Internal Test are frozen at the same time.
+6. **Internal Test evaluation.** Once every method registered for the Internal Test evaluation is frozen, the Internal Test labels become available (section 2). Post-activation rows are removed (section 3.3), and everything in sections 6 to 8 is computed in a single run. Frozen descriptive methods are evaluated in the same run and reported separately, as descriptive. The run happens once. Every pre-registered result is reported, whatever it shows.
+7. **Other descriptive analyses.** Registered descriptive analyses that are not part of the single run follow it.
 
 Every selection is made before step 6, so Internal Test results select nothing.
 
@@ -203,6 +203,6 @@ Each result records the snapshot sidecar provenance, configuration, and seeds.
 - **Availability.** Provider records completed after the fact (withdrawals, combined rounds, and funding assignment) may not match what was known at the cutoff. The 1-hour delay guards session closure only.
 - **Follow-up and ascertainment.** Per-account coverage is unverified, so negative labels rest on the assumed completeness of the activation table up to `DATA_END` (section 3.4). An account that stops playing after a cutoff counts as negative.
 - **Catchability.** Of 696 Training first activations, 257 are catchable at weekly cutoffs with complete 30-day follow-up. Many of the other 439 players self-exclude within an hour of their only or last session. Recall describes catchable cases only.
-- **Power.** With about 55 catchable cases expected on Internal Test, only differences of roughly 15 points or more in recall between two methods are reliably detectable when 20% or more of cases are caught by exactly one of the two methods.
+- **Power.** With about 55 catchable cases expected on Internal Test, only differences in recall of roughly 16 to 24 points or more between two methods are reliably detectable (80% power) when 20% to 40% of cases are caught by exactly one of the two methods.
 - **Internal holdout.** The population was explored before the split, and earlier exploratory accounts were excluded from Internal Test only. Internal Test is therefore an internal holdout from the explored population.
 - **One operator group.** Five projects of one operator. Transfer to other operators is not tested.
