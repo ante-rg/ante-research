@@ -12,6 +12,7 @@ requires-python = ">=3.12"
 dependencies = [
     "ipython",
     "jupyterlab",
+    "lightgbm",
     "loguru",
     "matplotlib",
     "notebook",

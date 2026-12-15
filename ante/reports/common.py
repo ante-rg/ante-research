@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from importlib import metadata
 import json
 import os
@@ -12,6 +13,7 @@ import sys
 import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
+import typer
 
 from ante.config import PROJ_ROOT
 from ante.ml_release import git_state
@@ -20,6 +22,8 @@ from ante.utils import jsonable, sha256_file
 
 __all__ = [
     "Markdown",
+    "check_pinned_file",
+    "display_path",
     "jsonable",
     "md_table",
     "package_versions",
@@ -29,6 +33,7 @@ __all__ = [
     "relative_link",
     "sha256_file",
     "short_digest",
+    "text_table",
     "write_private_json",
     "write_private_parquet",
     "write_private_text",
@@ -70,9 +75,22 @@ def md_table(frame: pd.DataFrame, align: str | None = None) -> str:
     return "\n".join(lines)
 
 
+def text_table(columns: Sequence[str], rows: Sequence[Sequence[str]]) -> pd.DataFrame:
+    """A table of preformatted cells, for `md_table` or `Markdown.table`."""
+    return pd.DataFrame([list(r) for r in rows], columns=list(columns))
+
+
 def short_digest(digest: str | None) -> str:
     """A SHA-256 shortened for prose, e.g., `ab086f69...e220`."""
     return "n/a" if not digest else f"`{digest[:8]}...{digest[-4:]}`"
+
+
+def display_path(path: Path) -> str:
+    """`path` relative to the project root, or its name alone when it lies outside."""
+    try:
+        return Path(path).resolve().relative_to(PROJ_ROOT.resolve()).as_posix()
+    except ValueError:
+        return Path(path).name
 
 
 def relative_link(target: Path, report: Path) -> str:
@@ -145,6 +163,17 @@ def write_public_text(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text)
     os.chmod(path, PUBLIC_MODE)
+
+
+def check_pinned_file(path: Path, sha256: str, what: str) -> str:
+    """The SHA-256 of `path`; raises unless it equals the pinned `sha256`."""
+    digest = sha256_file(path)
+    if digest != sha256:
+        raise typer.BadParameter(
+            f"{Path(path).name} has sha256 {digest}, but {what} are pinned to the registered "
+            f"version ({sha256})."
+        )
+    return digest
 
 
 def package_versions(names) -> dict:
