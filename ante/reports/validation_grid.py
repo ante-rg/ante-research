@@ -105,32 +105,33 @@ def capacity_rows(payload: dict) -> list[tuple[str, str, tuple[str, str] | None]
     return rows
 
 
-def capacity_table(payload: dict, capacity: float) -> pd.DataFrame:
-    """Every capacity metric of both chosen models, as `estimate [interval]`."""
-    metrics = chosen_metrics(payload)
-    subsets = payload["validation_counts"]["subsets"]
+def capacity_table(
+    payload: dict, capacity: float, methods: dict[str, dict], subsets: dict[str, dict]
+) -> pd.DataFrame:
+    """Every capacity metric of `methods` (metrics by column name), as `estimate [interval]`.
+
+    `subsets` holds the case counts of the sensitivity subsets.
+    """
     label = capacity_label(capacity)
 
     rows = []
     for text, key, subset in capacity_rows(payload):
         # A metric over fewer than K_MIN cases would describe those few accounts.
         if subset is not None and subsets[subset[0]][subset[1]] < K_MIN:
-            cells = [f"suppressed (<{K_MIN} cases)"] * len(CHOSEN_ORDER)
+            cells = [f"suppressed (<{K_MIN} cases)"] * len(methods)
         else:
             digits = 1 if key == "median_lead_days" else 3
-            summaries = [metrics[m].get(f"{label}/{key}") for m in CHOSEN_ORDER]
-            cells = [fmt_ci(s, digits) for s in summaries]
+            cells = [fmt_ci(m.get(f"{label}/{key}"), digits) for m in methods.values()]
         rows.append([text, *cells])
-    return text_table(["Metric", *(LABELS[m] for m in CHOSEN_ORDER)], rows)
+    return text_table(["Metric", *methods], rows)
 
 
-def capacity_free_table(payload: dict) -> pd.DataFrame:
-    metrics = chosen_metrics(payload)
+def capacity_free_table(methods: dict[str, dict]) -> pd.DataFrame:
+    """The metrics that don't depend on a capacity, for `methods` as in `capacity_table`."""
     rows = [
-        [text, *(fmt_ci(metrics[m][key]) for m in CHOSEN_ORDER)]
-        for text, key in CAPACITY_FREE_ROWS
+        [text, *(fmt_ci(m[key]) for m in methods.values())] for text, key in CAPACITY_FREE_ROWS
     ]
-    return text_table(["Metric", *(LABELS[m] for m in CHOSEN_ORDER)], rows)
+    return text_table(["Metric", *methods], rows)
 
 
 def gain_table(payload: dict) -> pd.DataFrame:
@@ -300,11 +301,13 @@ def render_selection(md: Markdown, payload: dict) -> None:
 
 def render_chosen(md: Markdown, payload: dict) -> None:
     md.heading("4. Chosen models on Validation (descriptive)")
+    methods = {LABELS[family]: m for family, m in chosen_metrics(payload).items()}
+    subsets = payload["validation_counts"]["subsets"]
     for capacity in payload["config"]["evaluation"]["capacities"]:
         md.heading(f"{capacity_text(capacity)} capacity", 3)
-        md.table(capacity_table(payload, capacity), "lll")
+        md.table(capacity_table(payload, capacity, methods, subsets), "lll")
     md.heading("Capacity-free metrics", 3)
-    md.table(capacity_free_table(payload), "lll")
+    md.table(capacity_free_table(methods), "lll")
 
 
 def render_history_length(md: Markdown, payload: dict) -> None:

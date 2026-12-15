@@ -4,6 +4,7 @@ Validation is the hand-built evaluation fixture; Training and Internal Test are 
 The CLI runs in smoke mode (one setting per family, few trees, few resamples).
 """
 
+from dataclasses import asdict, replace
 import json
 
 from evaluation_fixture import FIRST, make_rows
@@ -15,9 +16,10 @@ import pytest
 from typer.testing import CliRunner
 
 from ante.disclosure import K_MIN
-from ante.evaluation import build_eval_data
+from ante.evaluation import EvalConfig, build_eval_data, compare, read_project_map
 from ante.modeling import models as lm
-from ante.modeling import train
+from ante.modeling import train, train_variants, variants
+from ante.utils import jsonable, sha256_file
 
 FEATURES = [
     "feat__f0__x__mean_7d",
@@ -253,3 +255,149 @@ def test_full_run_uses_the_registered_grid():
     assert spec.lr_cs == lm.LR_CS and spec.lgbm_points == lm.LGBM_POINTS
     assert spec.seeds == (11, 22, 33)
     assert (spec.max_trees, spec.patience) == (2000, 100)
+
+
+# --------------------------------------------------------------------------------------------
+# Descriptive variants, on top of a registered smoke run
+# --------------------------------------------------------------------------------------------
+
+
+def write_marker_rule(processed, project_map) -> None:
+    """Write marker-rule scores for the fixture's Validation rows, and their published metrics."""
+    rows = make_rows()
+    scores = np.arange(len(rows)) % 4
+    rows[["player_id", "cutoff"]].assign(marker_rule=scores).to_parquet(
+        processed / "baseline_scores_validation.parquet"
+    )
+
+    config = EvalConfig(n_boot=50)  # as the registered smoke run
+    data = build_eval_data(rows, FIRST, project=read_project_map(project_map), config=config)
+    evaluation = {"comparison": compare(data, {"marker_rule": scores}).to_dict()}
+    published = {"partitions": {"validation": {"evaluation": evaluation}}}
+    (processed / "baselines.json").write_text(json.dumps(published))
+
+
+def write_feature_sets(path) -> None:
+    """Write small hypothesis column sets over the fixture's features."""
+    sets = {"H1": [FEATURES[4]], "H2": [FEATURES[6]], "H3": [FEATURES[0]], "H5": []}
+    hypotheses = {h: {"columns": c, "count": len(c)} for h, c in sets.items()}
+    path.write_text(json.dumps({"hypotheses": hypotheses, "total_distinct": 3}))
+
+
+@pytest.fixture
+def run_variants(run, monkeypatch):
+    """A registered smoke run and its baselines, and a function that runs the variants' CLI."""
+    tmp_path, invoke = run
+    processed, models = tmp_path / "processed", tmp_path / "models"
+    project_map = tmp_path / "player_project_map.csv"
+
+    # The registered methods that the variants are compared with.
+    result = invoke("--json-path", str(processed / "validation_grid.json"))
+    assert result.exit_code == 0, result.output
+    write_marker_rule(processed, project_map)
+    manifest = sha256_file(models / "test" / "manifest.json")
+    monkeypatch.setattr(train_variants, "CORE_RUN_ID", "test")
+    monkeypatch.setattr(train_variants, "CORE_MANIFEST_SHA256", manifest)
+
+    # The variants' definitions over the fixture's few columns.
+    feature_sets = tmp_path / "feature-sets.json"
+    write_feature_sets(feature_sets)
+    monkeypatch.setattr(train_variants, "FEATURE_SETS", (feature_sets, sha256_file(feature_sets)))
+    counts = {"no_history": 6, "f0": 5, "f1": 3, "hypothesis": 3}
+    small = tuple(replace(v, n_columns=counts[v.key]) for v in variants.VARIANTS)
+    monkeypatch.setattr(variants, "VARIANTS", small)
+
+    # No test may write to the real default outputs.
+    monkeypatch.setattr(train_variants, "REPORT_FILE", tmp_path / "default" / "variants.md")
+    monkeypatch.setattr(train_variants, "JSON_FILE", tmp_path / "default" / "variants.json")
+
+    def invoke_variants(smoke=True):
+        args = [
+            *(["--smoke"] if smoke else []),
+            "--run-id", "variants",
+            "--processed-dir", str(processed),
+            "--models-dir", str(models),
+            "--project-map", str(project_map),
+        ]  # fmt: skip
+        return CliRunner().invoke(train_variants.app, args)
+
+    return tmp_path, invoke_variants
+
+
+def test_variants_end_to_end(run_variants):
+    tmp_path, invoke = run_variants
+    result = invoke()
+    assert result.exit_code == 0, result.output
+    assert not (tmp_path / "default").exists()  # a smoke run keeps the default outputs
+
+    # Each variant is pruned on its own columns and keeps no others.
+    run_dir = tmp_path / "models" / "variants"
+    payload = json.loads((run_dir / "variants.json").read_text())
+    kept = json.loads((run_dir / "no_history" / "kept_columns.json").read_text())["kept"]
+    assert kept == [FEATURES[i] for i in (0, 3, 4, 6)]
+    share = payload["variants"]["no_history"]["history_length"]
+    assert share["lgbm"]["pooled"]["combined"] == 0
+
+    # 8 variants, 2 registered models, and the marker rule, with differences a - b.
+    methods = payload["comparison"]["methods"]
+    differences = payload["comparison"]["differences"]
+    assert len(methods) == 11 and len(differences) == 16
+    for pair, difference in differences.items():
+        a, b = (methods[m]["metrics"]["roc_auc"]["estimate"] for m in pair.split(" - "))
+        assert difference["roc_auc"]["estimate"] == pytest.approx(a - b)
+
+    manifest = json.loads((run_dir / "manifest.json").read_text())["sha256"]
+    assert "f1/scores/internal_test_lgbm.parquet" in manifest
+
+    text = (run_dir / "variants.md").read_text()
+    headings = [line for line in text.splitlines() if line.startswith("## ")]
+    assert [h.split(".")[0] for h in headings] == [f"## {i}" for i in range(1, 8)]
+    assert "SMOKE RUN" in text and "\u2014" not in text
+
+
+def assert_refused(run_variants, message, **kwargs):
+    """The variants' CLI must fail with `message` before it creates a run folder."""
+    tmp_path, invoke = run_variants
+    result = invoke(**kwargs)
+    assert result.exit_code != 0
+    assert message in result.output + str(result.exception)
+    assert not (tmp_path / "models" / "variants").exists()
+
+
+def test_variants_refuse_a_changed_registered_run(run_variants):
+    path = run_variants[0] / "models" / "test" / "kept_columns.json"
+    path.write_text(path.read_text() + "\n")
+    assert_refused(run_variants, "differs from its manifest")
+
+
+def test_variants_refuse_an_edited_definition(run_variants, monkeypatch):
+    doc = run_variants[0] / "model-variants.md"
+    doc.write_text("# Edited\n")
+    monkeypatch.setattr(train_variants, "METHOD_DOC", (doc, train_variants.METHOD_DOC[1]))
+    assert_refused(run_variants, "registered version")
+
+
+def test_variants_refuse_another_grid(run_variants):
+    # The fixture's registered run used the smoke grid, so the full grid differs from it.
+    assert_refused(run_variants, "grid differs", smoke=False)
+
+
+def test_smoke_variants_run_against_a_full_registered_grid(run_variants):
+    tmp_path, _ = run_variants
+    config = json.loads((tmp_path / "models" / "test" / "config.json").read_text())
+    full = train.grid_spec(smoke=False, lr_max_iter=lm.LR_MAX_ITER, num_threads=1)
+    config["run_grid"] = jsonable(asdict(full))
+
+    inputs = train.read_inputs(tmp_path / "processed")
+    smoke_spec = train.grid_spec(smoke=True, lr_max_iter=lm.LR_MAX_ITER, num_threads=1)
+    args = (config, smoke_spec, inputs, EvalConfig(n_boot=50), config["queues"])
+    train_variants.check_same_setup(*args, smoke=True)
+    with pytest.raises(ValueError, match="grid differs"):
+        train_variants.check_same_setup(*args, smoke=False)
+
+
+def test_variants_refuse_metrics_that_are_not_reproduced(run_variants):
+    scores = run_variants[0] / "processed" / "baseline_scores_validation.parquet"
+    frame = pd.read_parquet(scores)
+    frame.assign(marker_rule=-frame["marker_rule"]).to_parquet(scores)
+    assert_refused(run_variants, "marker_rule are not reproduced")
