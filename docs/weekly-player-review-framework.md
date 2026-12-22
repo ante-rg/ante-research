@@ -36,6 +36,45 @@ Apply these [eligibility and label rules][protocol] at each Monday 00:00 UTC cut
 
 ANTE assumes the activation register covers each account up to a common end date. Individual coverage remains unverified. A new operator should document outages and account-specific gaps before assigning negatives. If the register cannot support this assumption, report how many labels remain unknown and limit conclusions accordingly.
 
+## 2. What would an analyst see?
+
+### Methodological framework
+
+Choose the review day from the staffing schedule. Choose the lookback from how recently an account must have been active for a review to be useful. Before comparing accuracy, count **distinct accounts**, **candidate account-weeks** and **places required** for each plausible lookback. Longer windows can bring back the same accounts. Compare alternative schedules at the same staff-hours and record how repeat reviews consume capacity.
+
+Turn each idea from the [literature review][lit] into a testable definition. Specify its unit, event order, thresholds, missing-value policy and the earliest time it can be used. Document how thresholds were set without consulting evaluation outcomes. Record the chosen comparator before joining labels.
+
+### ANTE reference implementation
+
+Monday is a common calendar decision, independent of when an account becomes active. The [activity-window check][screen] addresses workload. The [registered rule][rule] gives one point for each distinct marker observed at least once in the eligible week. Repetition adds no further points. A missing marker earns no point. Keep its missing status for the coverage audit.
+
+| Idea | What the rule actually checks | What it cannot establish |
+|---|---|---|
+| Chasing a loss (H1) | A deposit follows a lost real-money round in the same session with no intervening win, deposit or change of funding. | The player's reason for depositing. |
+| Stake escalation (H3 theme) | The session mean real-money stake in fixed-rate EUR is at least 25% above the preceding session's positive mean. Date the change to the later session. | An increase above a personal norm. The exploratory H3 test measures stake variability, a different quantity. |
+| Time spent (H5 theme) | At least 90 minutes from the first to last qualifying activity, including sessions with payments alone. | How intensely the player bet throughout that time. |
+
+The marker catalogue supplied the thresholds. The exploratory tests did not select the rule. A new operator should check whether its own definition of a round, funding source and session break gives the same meaning to each marker. [Rule implementation][rulecode] · [Session boundaries][handoff]
+
+### One fictional account, June 2026
+
+All actions, amounts and queue positions below are invented. Assume continuous observation through 15 July, no prior activation and only one earlier session, on 6 June, with a mean stake of EUR 10.
+
+| Time (UTC) | Available information and decision |
+|---|---|
+| Sunday 14 June | Completed real-money rounds at 18:20, 19:10 and 20:00 have stakes of EUR 10, 11 and 12. The second round loses. The next event is a EUR 500 deposit at 19:11. No gap exceeds an hour. |
+| Monday 15 June, 00:00 | One session in the last week, three rounds, EUR 500 deposited, four hours since the last activity. Duration is 100 minutes. The session mean is (10 + 11 + 12) / 3 = EUR 11. |
+| At ranking | The deposit and duration each add one point. The increase from 10 to 11 is 10%, below 25%. **Rule score = 2 out of 3.** |
+| At review | Five places for 100 eligible accounts. Three score higher and four, including this one, tie for the last two places. Each has a 2/4 chance of review. This 50% concerns allocation only. If selected, the analyst might check the sequence and record "insufficient evidence". No automatic contact follows. |
+| Monday 22 June, 00:00 | With no new activity, 14 June is outside the seven-day window. There is no new eligible row even if a dashboard still shows the deposit. |
+| Thursday 25 June, 00:00 | A first activation is recorded. A 15 June flag would give ten days of warning. Once the full horizon is observable, the 15 June row gets label 1. The analyst's note never supplies the label. |
+
+**What enters a model?** Keep one row per account and cutoff. Across 7, 14 and 30 days, compute activity totals and summaries of [session statistics (F0) and behaviour (F1)][families]. For the example, the seven-day mean of session mean stakes is EUR 11. The F1 sequence captures the order of the loss and deposit. The personal change feature subtracts the median of up to 20 earlier defined values from the window mean. One earlier value is fewer than five, so the change is missing and the short-history indicator is set. [Feature layout][feature] · [Reference median][change] · [Calculation][calc] · [Synthetic checks][example]
+
+The models learn from the underlying features. They do not consume the three-point total. A fitted transformation, full feature vector and trained model would be needed to quote a model score here.
+
+**What does the app show?** The [v4 replay][app] counts days from each account's first event. The [deposit baseline][live] uses 30-day deposits divided by that amount plus EUR 2,000, once day 7 is reached. For this fictional history, 500 / 2,500 gives **0.20**. It is a priority score. The gap between two markers on the [timeline][ui] is not the time to self-exclusion. Before claiming model integration, match the version, account, cutoff, feature inputs and score against the research output on a synthetic case. A daily slider could show the last available weekly score with its date. [Contract][contract] · [Scoring][integrate] · [Parity check][parity]
+
 [goals]: https://github.com/ante-rg/ante-docs/blob/1aba421dbf4b1ffa7901f7a145a61d29597b42d2/project_plan.md#L9-L14
 [proto]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/docs/prediction-protocol.md
 [common]: https://github.com/ante-rg/data-preparation/blob/abc85b7584837428032683270fa7842ccec2aee1/docs/common_delivery.md#L26-L36
@@ -46,3 +85,17 @@ ANTE assumes the activation register covers each account up to a common end date
 [limits]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/docs/prediction-protocol.md#L198-L208
 [assemble]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/ante/snapshots.py#L458-L496
 [time]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/ante/snapshots.py#L189-L247
+[lit]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/docs/literature-to-data-comparison.md#L47-L94
+[screen]: https://github.com/ante-rg/ante-research/issues/37#issuecomment-7254821000
+[rule]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/docs/baselines.md#L19-L56
+[rulecode]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/ante/baselines.py#L151-L175
+[feature]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/ante/snapshots.py#L258-L289
+[change]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/ante/snapshots.py#L314-L331
+[calc]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/ante/snapshots.py#L356-L393
+[example]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/tests/test_snapshots.py#L142-L173
+[app]: https://github.com/ante-rg/ante-app/pull/46
+[live]: https://github.com/ante-rg/ante-app/pull/47
+[ui]: https://github.com/ante-rg/ante-app/pull/49
+[contract]: https://github.com/ante-rg/ante-research/issues/31
+[integrate]: https://github.com/ante-rg/ante-app/issues/21
+[parity]: https://github.com/ante-rg/ante-app/issues/22
