@@ -124,6 +124,30 @@ Use the report snapshot at [5866bfbf][tasksource]. Check the Validation snapshot
 
 For a cross-check, multiply B by the number of events eligible for B, then divide by **all** first activations. Repeat with the seven-day point on the lead curve multiplied by the number eligible for A. The answers should agree within rounding. This derived percentage is descriptive. It cannot establish why other events were missed. If a denominator is zero, report the measure as undefined.
 
+## 4. What can another operator conclude?
+
+### Methodological framework
+
+| Observation | Next decision | Evidence to collect locally |
+|---|---|---|
+| Few events have a timely opportunity | Check observation gaps, activity windows and staffing cadence before changing the ranker. | Count each exclusion reason and overlap. Re-evaluate any new schedule at comparable workload. |
+| The paired interval includes no difference | Keep the transparent comparator and report uncertainty. | Define a useful improvement and estimate whether enough eligible events are available to distinguish it. |
+| A improves but B does not | Limit the claim to the timing supported by B. | Check the lead curve against the time analysts actually need. |
+| A larger gain appears only at a larger capacity | Price the extra reviews before recommending expansion. | Compare expected flags, repeated cases, precision and staff-hours under local event rates. |
+| The method separates groups months before the event | Investigate sampling and history-length effects. | Compare cohorts, periods, sites and tenure bands. Test on a fresh population before deployment. |
+
+### ANTE reference implementation
+
+Read the evidence in three stages.
+
+- **Training.** [H6][h6] compares out-of-fold predictions from [account-grouped folds][cv] against the rule. The [negative control][diagnostic] asks whether a score separates future self-excluders more than 90 days before activation from accounts without an activation. Strong separation can indicate cohort recognition even when warning time is poor.
+- **Validation.** [Tuning][grid] and LightGBM early stopping both use this partition. Treat performance here as descriptive. Check [how accounts were sampled][population] before interpreting precision as a real operating rate.
+- **Internal Test.** Scoring rows without labels cannot establish performance. Follow [method freeze][freeze], [the single evaluation][once] and [the final report][final]. Do not use the test to revise settings.
+
+**Before reuse**, ask the data owner to confirm outcome coverage, clocks and permission. Ask analysts to confirm the capacity and useful lead. Have another person reconstruct the example and the report calculation, check the exact version for [disclosure][dmp] and record what remains uncertain. Verify application parity separately. Evidence of intervention benefit would require a study that measures what happens after review.
+
+The [project deliverable][scope] is a documented method with an experimental implementation. A reusable software package and independent validation at another operator remain future work.
+
 [goals]: https://github.com/ante-rg/ante-docs/blob/1aba421dbf4b1ffa7901f7a145a61d29597b42d2/project_plan.md#L9-L14
 [proto]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/docs/prediction-protocol.md
 [common]: https://github.com/ante-rg/data-preparation/blob/abc85b7584837428032683270fa7842ccec2aee1/docs/common_delivery.md#L26-L36
@@ -169,3 +193,12 @@ For a cross-check, multiply B by the number of events eligible for B, then divid
 [base20]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/reports/baselines.md#L164-L179
 [grid5]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/reports/validation-grid.md#L60-L73
 [grid20]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/reports/validation-grid.md#L83-L94
+[h6]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/reports/h6-comparison.md#L1-L32
+[cv]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/docs/cross-validation.md#L1-L25
+[diagnostic]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/docs/prediction-protocol.md#L148-L167
+[grid]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/reports/validation-grid.md#L51-L94
+[freeze]: https://github.com/ante-rg/ante-research/issues/51
+[once]: https://github.com/ante-rg/ante-research/issues/53
+[final]: https://github.com/ante-rg/ante-research/issues/55
+[dmp]: https://github.com/ante-rg/ante-docs/blob/1aba421dbf4b1ffa7901f7a145a61d29597b42d2/data_management_plan.md#L52-L81
+[scope]: https://github.com/ante-rg/ante-docs/blob/1aba421dbf4b1ffa7901f7a145a61d29597b42d2/meetings/2026-10-06-scope-and-roles.md#L23-L29
