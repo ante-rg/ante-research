@@ -75,6 +75,55 @@ The models learn from the underlying features. They do not consume the three-poi
 
 **What does the app show?** The [v4 replay][app] counts days from each account's first event. The [deposit baseline][live] uses 30-day deposits divided by that amount plus EUR 2,000, once day 7 is reached. For this fictional history, 500 / 2,500 gives **0.20**. It is a priority score. The gap between two markers on the [timeline][ui] is not the time to self-exclusion. Before claiming model integration, match the version, account, cutoff, feature inputs and score against the research output on a synthetic case. A daily slider could show the last available weekly score with its date. [Contract][contract] · [Scoring][integrate] · [Parity check][parity]
 
+## 3. Which method uses the same places better?
+
+### Methodological framework
+
+1. **Set the comparison before scoring.** Agree the minimum useful lead, primary measure, capacity, meaningful improvement, handling of ties and allowed claims. Use a fixed count if staffing is fixed. A percentage makes the number of places rise with the queue size.
+2. **Separate accounts.** Assign whole accounts to training, validation and a locked test. Check zero overlap and report exclusions. For a new brand or later deployment period, reserve a separate site or time period as well. A random account split does not establish either kind of transfer.
+3. **Build a shared roster.** On each cutoff, store the account key, review group, available predictors and separate follow-up flags. Attach authorized outcomes only for the appropriate stage. Reconcile keys, feature timestamps, snapshot version and group mapping across methods. Stop a comparison if they disagree.
+4. **Fit, tune and freeze.** Learn imputations, scaling, column filters and model weights on training data only. Tune within each family on validation data. Fix the rule, models, transformations and the comparison decision before opening the test. Evaluate all frozen methods once and report the full result.
+5. **Account for uncertainty.** Resample whole accounts with their weeks, using the same draws for both methods. Estimate an interval for the difference. Two separate intervals cannot replace this paired comparison.
+
+### ANTE reference implementation
+
+The [account split][population] reserves 70% for Training, 15% for Validation and 15% for Internal Test. The [snapshot workflow][steps] expects the ANTE data release. Another operator must map its own events and units first. Only rows with full 30-day labels enter [fitting][fitted]. Remove empty, constant and exactly duplicated columns using the fitting rows alone.
+
+| Method | How it ranks an eligible row | Check |
+|---|---|---|
+| Marker rule | Count the three weekly indicators. Equal scores are common. | [Rule][rule] and [baseline evaluation][evalscript] |
+| Regularized logistic regression | Impute medians, add missingness indicators, standardize and learn a weighted sum with an L2 penalty. A logistic transformation gives a score. | [Preprocessing and grid][lr] |
+| LightGBM | Add successive decision trees that can represent interactions. Handle missing inputs directly and average predictions across three seeds. | [Grid and early stopping][lgb] |
+
+The [selection routine][sel] chooses settings **within** each model family. ANTE uses A at 20% for tuning to reduce noise from very few places. Exact ties go to A at 5%, then area under the precision-recall curve, then the simpler setting. The primary evaluation is still A at 5%. Choosing a family is a [separate decision][choice]. See the [registered sequence][design].
+
+### Count events, not successful weeks
+
+For each first activation, look back 30 days. Count only eligible cutoffs strictly before the event with full 30-day follow-up. Keep all first events in the context total, including accounts that never qualified.
+
+| Question | Denominator | What earns credit |
+|---|---|---|
+| A. Was there any warning? | Events with at least one counted cutoff | A flag at any such cutoff |
+| B. Was there a week to act? | Events with a counted cutoff 7-30 days before the event | A flag at least seven days before it |
+| How far does the service reach? | All first events in the partition | The same credit as A or B, with zero for events lacking the required opportunity |
+| How much work produces a positive label? | Expected flags on fully observed account-weeks | Expected flags with a positive 30-day label (precision) |
+
+**Capacity and repeats.** Within each [project-week][map], allocate the stated fraction of eligible accounts in expectation. Subtract the number ranked higher, divide remaining places by the number tied and bound the share between zero and one. Repeated weekly flags use capacity each week. Each event earns credit once. With independent tie breaks, two 50% opportunities give a 75% chance of at least one flag. If only the first opportunity is seven days early, B gives it 50% credit. [Allocation and repeats][ties] · [Hand checks][testqueue]
+
+**Lead time.** Increase the minimum lead from zero and retain the A denominator. The median is the greatest lead at which recall still reaches half its value at zero. This uses the [exact lead curve][lead]. B uses a smaller denominator whenever some cases had only late opportunities. A larger median can reflect different cases being found. [Metric definitions and paired intervals][metrics]
+
+### Reproduce the comparison without player data
+
+Use the report snapshot at [5866bfbf][tasksource]. Check the Validation snapshot and project-map fingerprints in the [baseline header][baseinput] and [model header][fit]. Then read these columns for A, B and median lead, including their 95% intervals.
+
+| Method | 5% of each weekly queue | 20% of each weekly queue |
+|---|---|---|
+| Rule | [Marker rule column][base5] | [Marker rule column][base20] |
+| Logistic regression | [Logistic regression column][grid5] | [Logistic regression column][grid20] |
+| LightGBM | [LightGBM column][grid5] | [LightGBM column][grid20] |
+
+For a cross-check, multiply B by the number of events eligible for B, then divide by **all** first activations. Repeat with the seven-day point on the lead curve multiplied by the number eligible for A. The answers should agree within rounding. This derived percentage is descriptive. It cannot establish why other events were missed. If a denominator is zero, report the measure as undefined.
+
 [goals]: https://github.com/ante-rg/ante-docs/blob/1aba421dbf4b1ffa7901f7a145a61d29597b42d2/project_plan.md#L9-L14
 [proto]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/docs/prediction-protocol.md
 [common]: https://github.com/ante-rg/data-preparation/blob/abc85b7584837428032683270fa7842ccec2aee1/docs/common_delivery.md#L26-L36
@@ -99,3 +148,24 @@ The models learn from the underlying features. They do not consume the three-poi
 [contract]: https://github.com/ante-rg/ante-research/issues/31
 [integrate]: https://github.com/ante-rg/ante-app/issues/21
 [parity]: https://github.com/ante-rg/ante-app/issues/22
+[population]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/docs/prediction-protocol.md#L11-L37
+[steps]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/README.md#L98-L113
+[fitted]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/ante/modeling/train.py#L273-L296
+[evalscript]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/ante/reports/baselines.py#L249-L276
+[lr]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/docs/model-logistic-regression.md#L3-L23
+[lgb]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/docs/model-lightgbm.md#L3-L24
+[sel]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/ante/modeling/train.py#L518-L533
+[choice]: https://github.com/ante-rg/ante-research/issues/57
+[design]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/docs/prediction-protocol.md#L169-L192
+[map]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/ante/evaluation.py#L436-L464
+[ties]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/ante/evaluation.py#L141-L214
+[testqueue]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/tests/test_evaluation.py#L35-L127
+[lead]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/ante/evaluation.py#L217-L274
+[metrics]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/docs/prediction-protocol.md#L120-L146
+[tasksource]: https://github.com/ante-rg/ante-research/tree/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/reports
+[baseinput]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/reports/baselines.md#L3-L9
+[fit]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/reports/validation-grid.md#L1-L19
+[base5]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/reports/baselines.md#L134-L154
+[base20]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/reports/baselines.md#L164-L179
+[grid5]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/reports/validation-grid.md#L60-L73
+[grid20]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/reports/validation-grid.md#L83-L94
