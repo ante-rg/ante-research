@@ -132,6 +132,8 @@ For each first activation, look back 30 days. Count only eligible cutoffs strict
 
 **Precision** answers a different question. Of the flagged account-weeks with complete follow-up, what share had a positive label?
 
+ANTE reports median lead times [rounded down to whole days][leadround].
+
 | Capacity | Method and source | A, of 60 | B, of 38 | Median lead | Precision | Flagged 7+ days ahead, of 149 |
 |---|---|---:|---:|---:|---:|---:|
 | 5% | [Rule][base5] | 25.0% | 20.6% | 7 days | 4.9% | 5.3% |
@@ -215,6 +217,7 @@ Read the evidence in three stages.
 [ties]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/ante/evaluation.py#L141-L214
 [testqueue]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/tests/test_evaluation.py#L35-L127
 [lead]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/ante/evaluation.py#L217-L274
+[leadround]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/ante/evaluation.py#L829-L845
 [metrics]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/docs/prediction-protocol.md#L120-L146
 [tasksource]: https://github.com/ante-rg/ante-research/tree/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/reports
 [baseinput]: https://github.com/ante-rg/ante-research/blob/5866bfbfbcfd072246e6eb3acceab7681d6c86ff/reports/baselines.md#L3-L9
