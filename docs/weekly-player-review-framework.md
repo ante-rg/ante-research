@@ -6,7 +6,7 @@ An analyst has five places for every 100 eligible accounts. Can a model flag mor
 
 A flag invites human review. Self-exclusion records a player's request to restrict access. It cannot date a loss of control, establish a diagnosis or tell us whether intervention would help.
 
-[Data checks](#data) / [Fictional account](#case) / [Evaluation](#evaluation) / [Decisions](#decisions) / [Registered protocol][proto]
+[Data checks](#data) / [Fictional account](#case) / [Evaluation](#evaluation) / [Validation results](#validation-results) / [Decisions](#decisions) / [Registered protocol][proto]
 
 <a id="data"></a>
 
@@ -122,19 +122,32 @@ For each first activation, look back 30 days. Count only eligible cutoffs strict
 
 **Lead time.** Increase the minimum lead from zero and retain the A denominator. The median is the greatest lead at which recall still reaches half its value at zero. This uses the [exact lead curve][lead]. B uses a smaller denominator whenever some cases had only late opportunities. A larger median can reflect different cases being found. [Metric definitions and paired intervals][metrics]
 
-### Reproduce the comparison without player data
+<a id="validation-results"></a>
 
-Use the report snapshot at [5866bfbf][tasksource]. Check the Validation snapshot and project-map fingerprints in the [baseline header][baseinput] and [model header][fit]. Then read these columns for A, B and median lead, including their 95% intervals.
+### Validation at equal weekly review capacity
 
-| Method | 5% of each weekly queue | 20% of each weekly queue |
-|---|---|---|
-| Rule | [Marker rule column][base5] | [Marker rule column][base20] |
-| Logistic regression | [Logistic regression column][grid5] | [Logistic regression column][grid20] |
-| LightGBM | [LightGBM column][grid5] | [LightGBM column][grid20] |
+**How often was a timely warning possible?** Of [149 first recorded self-exclusions][base5], 60 had an eligible Monday in the preceding 30 days with complete follow-up (A). For 38, at least one such Monday was seven or more days before the event (B). Before limiting the number of reviews, the maximum share reachable a week early was therefore **38 / 149 = 25.5%**.
 
-For a cross-check, multiply B by the number of events eligible for B, then divide by **all** first activations. Repeat with the seven-day point on the lead curve multiplied by the number eligible for A. The answers should agree within rounding.
+**How often did each method use that opportunity?** A counts any warning for the 60 eligible events. B counts only warnings at least a week ahead for the 38 events where this was possible. Both are expected percentages. The last column estimates the share of **all 149 events** flagged at least seven days ahead. Events with no timely opportunity earn zero credit.
 
-**Fictional check.** Suppose eight of 20 events had a timely opportunity and B was 50%. Four of 20 events (20%) would receive timely warning in expectation. This derived percentage is descriptive. It cannot establish why other events were missed. If a denominator is zero, report the measure as undefined.
+**Precision** answers a different question. Of the flagged account-weeks with complete follow-up, what share had a positive label?
+
+| Capacity | Method and source | A, of 60 | B, of 38 | Median lead | Precision | Flagged 7+ days ahead, of 149 |
+|---|---|---:|---:|---:|---:|---:|
+| 5% | [Rule][base5] | 25.0% | 20.6% | 7 days | 4.9% | 5.3% |
+| 5% | [Logistic regression][grid5] | 21.4% | 19.7% | 14 days | 4.0% | 5.0% |
+| 5% | [LightGBM][grid5] | 25.2% | 24.2% | 12 days | 5.6% | 6.2% |
+| 20% | [Rule][base20] | 62.2% | 54.5% | 9 days | 3.5% | 13.9% |
+| 20% | [Logistic regression][grid20] | 56.5% | 49.3% | 8 days | 3.1% | 12.6% |
+| 20% | [LightGBM][grid20] | 71.2% | 65.6% | 9 days | 4.2% | 16.7% |
+
+#### Reproduce the comparison without player data
+
+At [report revision 5866bfbf][tasksource], check that the [baseline][baseinput] and [model][fit] reports use the same Validation snapshot and project mapping. Follow each method link for A, B, median lead and precision. Multiply B by 38 and divide by 149. Cross-check with the seven-day point on the lead curve, which uses the A denominator of 60. For [LightGBM at 5%][grid5], both `24.2% × 38 / 149` and `15.3% × 60 / 149` give about **6.2%**. The two routes should agree within rounding.
+
+**Interpretation.** At 5% capacity the rule and LightGBM had similar A values. LightGBM had a higher B estimate, based on only 38 events with a timely opportunity. The linked reports give 95% intervals for the original measures. Those intervals do not estimate the uncertainty of a difference between methods. Validation informed tuning, so these results cannot establish an advantage on unseen accounts.
+
+The opportunity ceiling and the last column are descriptive calculations from published aggregates. The last column uses rounded inputs. If a denominator is zero in a new cohort, report the corresponding measure as undefined.
 
 <a id="decisions"></a>
 
