@@ -122,6 +122,10 @@ make test
 
 ## Research Documentation
 
+[ANTE — A Framework for Weekly Player Review and Early Warning Evaluation](docs/weekly-player-review-framework.md)
+
+Andrejs Fjodorovs (D4.2 / D6.1). Follow a fictional account from a session to a review decision, then use the linked research reports to compare the rule and both models at the same weekly capacity.
+
 - [TSI-100-v1 Data Description](docs/data-description.md)
 - [Literature-to-Data Comparison](docs/literature-to-data-comparison.md)
 - [Feature Readiness and Exploratory Analysis Plan](docs/feature-readiness-and-exploratory-analysis-plan.md)
